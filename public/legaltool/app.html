@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Document Advisor — LegalTOOL.IO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0e1b2c;--ink:#1a2230;--slate:#5a6b80;--line:#e4e9f0;--paper:#fbfcfe;--white:#fff;--accent:#1f6feb;--accent-deep:#0b4fc0;--gold:#c4a14e;--ok:#1f9d6b;--warn:#b9772a;--shadow:0 1px 2px rgba(14,27,44,.04),0 12px 32px rgba(14,27,44,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em;color:var(--navy);line-height:1.15}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);background:var(--white);position:sticky;top:0;z-index:10}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--navy);text-decoration:none}
+  .mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--navy));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Inter';font-size:14px}
+  .dot{color:var(--accent)}
+  .badge{font-size:12px;color:var(--slate);border:1px solid var(--line);padding:5px 11px;border-radius:99px}
+  main{padding:40px 0 80px}
+  h1{font-size:clamp(26px,3.6vw,34px)}
+  .sub{color:var(--slate);font-size:16px;margin-top:8px;max-width:62ch}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:26px;margin-top:26px}
+  label.fld{display:block;font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:8px}
+  .drop{border:2px dashed #cdd9e8;border-radius:12px;padding:34px;text-align:center;cursor:pointer;transition:.15s;background:var(--paper)}
+  .drop:hover,.drop.drag{border-color:var(--accent);background:#f3f8ff}
+  .drop .ic{width:46px;height:46px;border-radius:12px;background:#eef4ff;color:var(--accent-deep);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .drop p{font-size:14.5px;color:var(--slate)}
+  .drop b{color:var(--navy)}
+  .filechip{display:none;margin-top:14px;align-items:center;gap:10px;background:#f3f8ff;border:1px solid #d8e6ff;border-radius:9px;padding:10px 14px;font-size:14px}
+  .filechip .x{margin-left:auto;cursor:pointer;color:var(--slate);font-weight:700}
+  textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-family:inherit;font-size:14.5px;color:var(--ink);resize:vertical;min-height:84px;margin-top:4px}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .row{margin-top:20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:13px 24px;border-radius:10px;font-weight:500;font-size:15px;border:1px solid var(--accent-deep);cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+  @media(max-width:740px){.wrap{padding:0 18px}nav{height:58px}.brand{font-size:17px}.badge{font-size:11px;padding:4px 9px}main{padding:28px 0 60px}.card,.analysis{padding:20px}}
+  .btn:hover:not(:disabled){background:var(--accent-deep)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:12.5px;color:var(--slate);margin-top:10px}
+  .banner{display:flex;gap:11px;align-items:flex-start;background:#fffdf6;border:1px solid #efe2c4;border-left:3px solid var(--gold);border-radius:10px;padding:13px 16px;font-size:13px;color:#6b5a2e;margin-top:18px}
+  .banner svg{flex:none;margin-top:1px}
+  /* results */
+  #results{display:none;margin-top:26px}
+  .reviewbar{display:flex;gap:11px;align-items:center;background:#0e1b2c;color:#dbe6f4;border-radius:11px;padding:13px 18px;font-size:13.5px}
+  .reviewbar .pill{background:#c4a14e;color:#1a1405;font-weight:600;font-size:11.5px;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+  .analysis{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:28px;margin-top:14px}
+  .analysis h2{font-size:20px;margin-bottom:4px}
+  .analysis .md{margin-top:14px;font-size:15px;color:var(--ink)}
+  .analysis .md h3{font-size:16px;margin:20px 0 6px;color:var(--navy)}
+  .analysis .md h4{font-size:14.5px;margin:16px 0 4px;color:var(--navy);font-family:'Inter';font-weight:600}
+  .analysis .md p{margin:7px 0}
+  .analysis .md ul{margin:7px 0 7px 20px}
+  .analysis .md li{margin:4px 0}
+  .analysis .md strong{color:var(--navy)}
+  .disc{margin-top:18px;font-size:12.5px;color:var(--slate);border-top:1px solid var(--line);padding-top:14px}
+  .spinner{display:none;align-items:center;gap:12px;color:var(--slate);font-size:14.5px;margin-top:18px}
+  .dotspin{width:18px;height:18px;border:2.5px solid #d8e0ea;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err{display:none;margin-top:18px;background:#fef2f2;border:1px solid #f5c9c9;border-left:3px solid #d64545;border-radius:10px;padding:13px 16px;font-size:14px;color:#8a2b2b}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="/legaltool/"><span class="mark">L</span>LegalTOOL<span class="dot">.IO</span></a>
+    <span class="badge">Hybrid · AI + lawyer review</span>
+  </nav>
+</header>
+<main>
+  <div class="wrap">
+    <h1>Document Advisor</h1>
+    <p class="sub">Upload a contract, agreement, notice or image. You'll get a structured first-pass analysis in plain English — then a qualified lawyer reviews anything you intend to rely on.</p>
+
+    <div class="card" id="inputCard">
+      <label class="fld">1 · Your document</label>
+      <div class="drop" id="drop">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5-5 5 5M12 5v12"/></svg></div>
+        <p><b>Click to upload</b> or drag &amp; drop</p>
+        <p style="font-size:12.5px;margin-top:4px">PDF, PNG or JPG · up to 10 MB</p>
+      </div>
+      <input type="file" id="file" accept="application/pdf,image/png,image/jpeg" hidden />
+      <div class="filechip" id="chip"><span id="chipName"></span><span class="x" id="chipX">✕</span></div>
+
+      <div class="row">
+        <label class="fld" for="q">2 · What do you want to understand? <span style="font-weight:400;color:var(--slate)">(optional)</span></label>
+        <textarea id="q" placeholder="e.g. Is this NDA mutual? What are my obligations and termination rights? Anything unusual or risky I should flag?"></textarea>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="go" disabled>Analyse document →</button>
+        <div class="hint">Processed in memory and not stored. Don't upload anything you can't share.</div>
+      </div>
+
+      <div class="banner">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b9772a" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.3 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.3a2 2 0 0 0-3.4 0z"/></svg>
+        <div>AI output is preliminary <b>information, not legal advice</b>. It becomes advice you can rely on only after review by a lawyer qualified in the relevant jurisdiction.</div>
+      </div>
+    </div>
+
+    <div class="spinner" id="spin"><div class="dotspin"></div><span id="spinMsg">Reading and analysing your document…</span></div>
+    <div class="err" id="err"></div>
+
+    <div id="results">
+      <div class="reviewbar"><span class="pill">PENDING LAWYER REVIEW</span><span>This is an AI first pass. A qualified lawyer reviews it before it's treated as advice.</span></div>
+      <div class="analysis">
+        <h2>Preliminary analysis</h2>
+        <div class="md" id="md"></div>
+        <div class="disc">Generated by LegalTOOL.IO AI for general information only. Not legal advice and not a substitute for a qualified lawyer reviewing your specific matter. No lawyer–client relationship is created by this output. Your document was not stored.</div>
+      </div>
+
+      <div class="analysis" id="reviewBox" style="margin-top:14px">
+        <h2 style="font-size:18px">Send to a lawyer for review</h2>
+        <p style="color:var(--slate);font-size:14px;margin-top:6px">Route this first-pass analysis to a verified lawyer in the network for human review.</p>
+        <input type="text" id="matterTitle" placeholder="Matter title (optional) — e.g. Acme NDA review"
+          style="width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:14px;margin-top:12px" />
+        <div class="row" style="margin-top:14px"><button class="btn" id="sendReview">Send for review →</button></div>
+        <div id="reviewMsg" style="display:none;margin-top:14px;font-size:14.5px"></div>
+      </div>
+
+      <div class="row"><button class="btn" id="again" style="background:transparent;color:var(--navy);border-color:var(--line)">↻ Analyse another</button></div>
+    </div>
+  </div>
+</main>
+<script>
+  // Acceptance gate
+  try { if(!localStorage.getItem('lt_accept')){ location.replace('/start'); } } catch(e){}
+
+  var fileInput=document.getElementById('file'), drop=document.getElementById('drop'),
+      chip=document.getElementById('chip'), chipName=document.getElementById('chipName'),
+      chipX=document.getElementById('chipX'), go=document.getElementById('go'),
+      spin=document.getElementById('spin'), spinMsg=document.getElementById('spinMsg'),
+      err=document.getElementById('err'), results=document.getElementById('results'),
+      md=document.getElementById('md'), inputCard=document.getElementById('inputCard'),
+      again=document.getElementById('again'), qBox=document.getElementById('q');
+  var current=null;
+  var lastAnalysis='';
+  var MAX=10*1024*1024;
+
+  drop.addEventListener('click',function(){fileInput.click();});
+  ['dragover','dragenter'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('drag');});});
+  drop.addEventListener('drop',function(ev){ if(ev.dataTransfer.files[0]) setFile(ev.dataTransfer.files[0]); });
+  fileInput.addEventListener('change',function(){ if(fileInput.files[0]) setFile(fileInput.files[0]); });
+  chipX.addEventListener('click',function(){ current=null; chip.style.display='none'; go.disabled=true; fileInput.value=''; });
+
+  function setFile(f){
+    var ok=['application/pdf','image/png','image/jpeg'];
+    if(ok.indexOf(f.type)<0){ showErr('Please upload a PDF, PNG or JPG.'); return; }
+    if(f.size>MAX){ showErr('That file is over 10 MB. Please upload a smaller file.'); return; }
+    err.style.display='none'; current=f; chipName.textContent=f.name+'  ('+Math.round(f.size/1024)+' KB)';
+    chip.style.display='flex'; go.disabled=false;
+  }
+  function showErr(m){ err.textContent=m; err.style.display='block'; }
+  function toB64(f){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(',')[1]); }; r.onerror=rej; r.readAsDataURL(f); }); }
+
+  go.addEventListener('click',async function(){
+    if(!current) return;
+    err.style.display='none'; inputCard.style.display='none'; spin.style.display='flex';
+    try{
+      var b64=await toB64(current);
+      var resp=await fetch('/api/analyze',{ method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ filename:current.name, mediaType:current.type, dataBase64:b64, question:qBox.value.trim() }) });
+      var data=await resp.json();
+      if(!resp.ok){ throw new Error(data && data.error ? data.error : ('Request failed ('+resp.status+')')); }
+      lastAnalysis = data.analysis || '';
+      md.innerHTML = render(data.analysis || 'No analysis returned.');
+      spin.style.display='none'; results.style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(e){
+      spin.style.display='none'; inputCard.style.display='block';
+      showErr(e.message || 'Something went wrong. Please try again.');
+    }
+  });
+  again.addEventListener('click',function(){ results.style.display='none'; inputCard.style.display='block'; current=null; chip.style.display='none'; go.disabled=true; fileInput.value=''; qBox.value=''; lastAnalysis=''; var rb=document.getElementById('reviewBox'); if(rb) rb.style.display='block'; var rm=document.getElementById('reviewMsg'); if(rm) rm.style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // --- Send to a lawyer for review (step 4: hand-off) ---
+  var sendReview=document.getElementById('sendReview'), reviewMsg=document.getElementById('reviewMsg'), matterTitle=document.getElementById('matterTitle');
+  sendReview.addEventListener('click',async function(){
+    if(!lastAnalysis){ return; }
+    sendReview.disabled=true; sendReview.textContent='Sending…';
+    reviewMsg.style.display='none';
+    try{
+      var resp=await fetch('/api/request-review',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({analysis:lastAnalysis, matterTitle:matterTitle.value.trim()})});
+      var data=await resp.json();
+      if(!resp.ok) throw new Error(data.error||('Failed ('+resp.status+')'));
+      document.getElementById('reviewBox').querySelector('.row').style.display='none';
+      reviewMsg.style.display='block'; reviewMsg.style.color='#1f9d6b';
+      reviewMsg.innerHTML='✅ Sent to <strong>'+(data.routedTo||'a lawyer')+'</strong> for review. They’ll reply with their review or corrections.';
+    }catch(ex){
+      sendReview.disabled=false; sendReview.textContent='Send for review →';
+      reviewMsg.style.display='block'; reviewMsg.style.color='#8a2b2b'; reviewMsg.textContent=ex.message;
+    }
+  });
+
+  // tiny, safe markdown -> html (escape first, then format)
+  function render(t){
+    var e=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var lines=e.split('\n'), out=[], inUl=false;
+    function closeUl(){ if(inUl){ out.push('</ul>'); inUl=false; } }
+    for(var i=0;i<lines.length;i++){
+      var l=lines[i];
+      l=l.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+      if(/^###\s+/.test(l)){ closeUl(); out.push('<h3>'+l.replace(/^###\s+/,'')+'</h3>'); }
+      else if(/^##\s+/.test(l)){ closeUl(); out.push('<h3>'+l.replace(/^##\s+/,'')+'</h3>'); }
+      else if(/^#\s+/.test(l)){ closeUl(); out.push('<h3>'+l.replace(/^#\s+/,'')+'</h3>'); }
+      else if(/^\s*[-*]\s+/.test(l)){ if(!inUl){ out.push('<ul>'); inUl=true; } out.push('<li>'+l.replace(/^\s*[-*]\s+/,'')+'</li>'); }
+      else if(/^\s*$/.test(l)){ closeUl(); }
+      else { closeUl(); out.push('<p>'+l+'</p>'); }
+    }
+    closeUl(); return out.join('');
+  }
+</script>
+<!-- openclaw:channel-widget:start -->
+<script data-agent="legaltoolclaw" data-brand="LegalTOOL.IO" data-message="Hi LegalTOOL.IO — I'd like help with a document." data-whatsapp="" data-telegram="" data-messenger="" data-instagram="">
+/*! openclaw channel-widget v2 — fleet "message us" launcher.
+ *  Dependency-free. Configure via data-* attributes on the <script> tag:
+ *    data-brand      label in the tooltip / menu header
+ *    data-message    prefilled first message (WhatsApp + Telegram deep links)
+ *    data-whatsapp   E.164 digits, no "+"            -> https://wa.me/<n>?text=
+ *    data-telegram   bot username without "@"         -> https://t.me/<bot>?start=
+ *    data-messenger  Page username or numeric id      -> https://m.me/<page>
+ *    data-instagram  @handle without "@"              -> https://ig.me/m/<handle>
+ *    data-position   "right" (default) | "left"
+ *  An EMPTY attribute means that platform is not onboarded yet: it is simply
+ *  not shown. With none set the widget renders nothing. One platform = direct
+ *  link; several = a menu. Rendered from config/channel-profiles.json by
+ *  scripts/channel-widget-rollout.js — edit the registry, not the pages.
+ */
+(function () {
+  'use strict';
+  var s = document.currentScript;
+  if (!s) return;
+  var d = s.dataset || {};
+  var brand = (d.brand || 'us').replace(/[<>&"]/g, '');
+  var msg = d.message || '';
+  var pos = d.position === 'left' ? 'left' : 'right';
+  var enc = encodeURIComponent;
+  var links = [];
+  var wa = String(d.whatsapp || '').replace(/\D/g, '');
+  if (wa) links.push({ k: 'whatsapp', label: 'WhatsApp', color: '#25D366', href: 'https://wa.me/' + wa + (msg ? '?text=' + enc(msg) : '') });
+  var tg = String(d.telegram || '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '');
+  if (tg) links.push({ k: 'telegram', label: 'Telegram', color: '#229ED9', href: 'https://t.me/' + tg + (msg ? '?start=' + enc(msg.slice(0, 60).replace(/[^A-Za-z0-9_-]/g, '_')) : '') });
+  var fb = String(d.messenger || '').replace(/[^A-Za-z0-9_.-]/g, '');
+  if (fb) links.push({ k: 'messenger', label: 'Messenger', color: '#0084FF', href: 'https://m.me/' + fb });
+  var ig = String(d.instagram || '').replace(/^@/, '').replace(/[^A-Za-z0-9_.]/g, '');
+  if (ig) links.push({ k: 'instagram', label: 'Instagram', color: '#E1306C', href: 'https://ig.me/m/' + ig });
+  if (!links.length) return;
+
+  var ICON = {
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 21l3.7-1.6c1.3.5 2.8.8 4.3.8 5.5 0 10-3.9 10-8.5S17.5 3 12 3z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.36 4 14.95c0 2.35.68 4.6 1.98 6.56L4 29l7.7-1.98a12.1 12.1 0 0 0 4.32.8c6.62 0 12.02-5.36 12.02-11.95S22.64 3 16.02 3zm0 21.8c-1.36 0-2.7-.35-3.88-1.02l-.28-.16-4.56 1.17 1.22-4.4-.18-.29a9.7 9.7 0 0 1-1.52-5.15c0-5.4 4.42-9.8 9.86-9.8 5.43 0 9.85 4.4 9.85 9.8s-4.42 9.85-9.85 9.85zm5.4-7.33c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.29-.77.96-.94 1.15-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37s-1.04 1.01-1.04 2.47 1.07 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.7 19.8c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13.6 1.9 12.1c-1-.3-1-1 .2-1.5L20.5 3.5c.9-.3 1.6.2 1.4 1.1z"/></svg>',
+    messenger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.5-2.5-2.7L5.5 14.5l5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm4.8-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>'
+  };
+  var single = links.length === 1;
+  var mainColor = single ? links[0].color : '#111827';
+  var css = '.occw{position:fixed;bottom:22px;' + pos + ':22px;z-index:2147483000;font:500 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    '.occw-btn{width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:' + mainColor + ';box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}' +
+    '.occw-btn:hover{transform:scale(1.06)}.occw-btn svg{width:30px;height:30px;fill:#fff}' +
+    '.occw-menu{position:absolute;bottom:70px;' + pos + ':0;background:#fff;color:#111827;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px;min-width:220px;display:none}' +
+    '.occw.open .occw-menu{display:block}.occw-h{font-size:12px;color:#6b7280;padding:4px 8px 8px}' +
+    '.occw-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#111827;text-decoration:none}.occw-item:hover{background:#f3f4f6}' +
+    '.occw-item i{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.occw-item i svg{width:17px;height:17px;fill:#fff}' +
+    '.occw-tip{position:absolute;bottom:68px;' + pos + ':0;background:#111;color:#fff;font-size:13px;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}' +
+    '.occw-single:hover .occw-tip,.occw-single:focus-within .occw-tip{opacity:1}' +
+    '@media (max-width:640px){.occw{bottom:16px;' + pos + ':16px}.occw-btn{width:52px;height:52px}.occw-btn svg{width:26px;height:26px}}@media print{.occw{display:none}}';
+  var style = document.createElement('style'); style.setAttribute('data-occw', '1'); style.textContent = css;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'occw' + (single ? ' occw-single' : '');
+  if (single) {
+    var a = document.createElement('a');
+    a.className = 'occw-btn'; a.href = links[0].href; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Message ' + brand + ' on ' + links[0].label);
+    a.innerHTML = ICON[links[0].k];
+    var tip = document.createElement('span'); tip.className = 'occw-tip'; tip.textContent = 'Message ' + brand + ' on ' + links[0].label;
+    wrap.appendChild(a); wrap.appendChild(tip);
+  } else {
+    var btn = document.createElement('button');
+    btn.className = 'occw-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Message ' + brand); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = ICON.chat;
+    var menu = document.createElement('div'); menu.className = 'occw-menu'; menu.setAttribute('role', 'menu');
+    var h = document.createElement('div'); h.className = 'occw-h'; h.textContent = 'Message ' + brand + ' on'; menu.appendChild(h);
+    links.forEach(function (l) {
+      var it = document.createElement('a'); it.className = 'occw-item'; it.href = l.href; it.target = '_blank'; it.rel = 'noopener'; it.setAttribute('role', 'menuitem');
+      it.innerHTML = '<i style="background:' + l.color + '">' + ICON[l.k] + '</i><span>' + l.label + '</span>';
+      menu.appendChild(it);
+    });
+    btn.addEventListener('click', function () { var open = !wrap.classList.contains('open'); wrap.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+    wrap.appendChild(menu); wrap.appendChild(btn);
+  }
+  function mount() { if (document.querySelector('.occw')) return; document.head.appendChild(style); document.body.appendChild(wrap); }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+</script>
+<!-- openclaw:channel-widget:end -->
+</body>
+</html>
