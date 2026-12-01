@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Partner Questionnaire — LegalTOOL.IO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1F3A; --blue:#0051BA; --teal:#00B4A0; --gold:#FFB81C;
+    --charcoal:#1C2B36; --slate:#4A5A68; --mist:#F5F7FA; --line:#E2E8F0; --paper:#fff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--charcoal);
+    background:var(--mist); line-height:1.5; font-size:16px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px 64px;}
+
+  /* Header */
+  header.hero{
+    background:linear-gradient(150deg,#0B1F3A 0%,#0E2A52 55%,#0051BA 130%);
+    color:#fff; padding:34px 0 40px;
+  }
+  header.hero .inner{max-width:760px;margin:0 auto;padding:0 20px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .wm{font-size:18px;font-weight:800;letter-spacing:-.01em;}
+  .brand .wm .io{color:var(--gold);}
+  .kicker{margin-top:26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  header.hero h1{margin:6px 0 0;font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:560px;}
+  header.hero p.sub{margin:12px 0 0;color:#C9D6E8;font-size:15.5px;max-width:580px;}
+
+  /* Card */
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:26px 26px;margin-top:-22px;box-shadow:0 8px 30px rgba(11,31,58,.07);
+  }
+  .intro{font-size:15px;color:var(--slate);margin:0 0 20px;}
+  .intro b{color:var(--ink);}
+
+  label{display:block;font-weight:600;color:var(--ink);font-size:14.5px;margin:0 0 6px;}
+  .qnum{color:var(--teal);font-weight:800;font-size:11px;letter-spacing:.07em;text-transform:uppercase;display:block;margin-bottom:2px;}
+  .qhelp{font-size:13px;color:var(--slate);font-weight:400;margin:2px 0 8px;}
+  input[type=text],input[type=email],select,textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--charcoal);
+    border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fff;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  textarea{min-height:92px;resize:vertical;line-height:1.5;}
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,81,186,.12);
+  }
+  .field{margin-bottom:20px;}
+  .row{display:flex;gap:16px;}
+  .row .field{flex:1;}
+  @media(max-width:560px){.row{flex-direction:column;gap:0;}}
+
+  .divider{height:1px;background:var(--line);border:0;margin:26px 0 22px;}
+  .section-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 14px;}
+
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden;}
+
+  button.submit{
+    appearance:none;border:0;cursor:pointer;width:100%;
+    background:var(--blue);color:#fff;font-family:inherit;font-weight:700;font-size:16px;
+    padding:15px;border-radius:10px;margin-top:8px;letter-spacing:.01em;
+    transition:background .15s, transform .05s;
+  }
+  button.submit:hover{background:#004097;}
+  button.submit:active{transform:translateY(1px);}
+  button.submit:disabled{opacity:.6;cursor:default;}
+  .footnote{font-size:12.5px;color:#9AA7B2;margin-top:16px;text-align:center;}
+
+  .ok{
+    display:none;text-align:center;padding:36px 10px;
+  }
+  .ok .badge{width:58px;height:58px;border-radius:50%;background:rgba(0,180,160,.12);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+  .ok .badge svg{width:30px;height:30px;}
+  .ok h2{margin:0 0 8px;color:var(--ink);font-size:22px;font-weight:800;}
+  .ok p{margin:0;color:var(--slate);font-size:15px;}
+  .err{display:none;background:#FDECEC;color:#A12B2B;border-radius:9px;padding:12px 14px;font-size:14px;margin-top:14px;}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="inner">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+          <g fill="none" stroke="#FFB81C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="50" y1="16" x2="50" y2="84"/><line x1="32" y1="86" x2="68" y2="86"/>
+            <line x1="20" y1="30" x2="80" y2="30"/>
+            <path d="M20 30 L11 50 a9 9 0 0 0 18 0 Z" stroke="#00B4A0"/>
+            <path d="M80 30 L71 50 a9 9 0 0 0 18 0 Z" stroke="#00B4A0"/>
+          </g>
+          <circle cx="50" cy="20" r="6" fill="#FFB81C"/>
+        </svg>
+        <span class="wm">LegalTOOL<span class="io">.IO</span></span>
+      </div>
+      <div class="kicker">Partner Questionnaire</div>
+      <h1>A few questions, so we build this around your expertise.</h1>
+      <p class="sub">Thank you for taking a look. Your answers shape LegalTOOL.IO's legal positioning, scope and guardrails — and go straight to Chris. About 20 minutes; you don't need to answer every question.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <form id="qform" novalidate>
+        <p class="intro">Everything here is treated as <b>private and confidential</b>. Partial answers are welcome — write as much or as little as you like.</p>
+
+        <div class="row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="role">How would you most like to be involved?</label>
+          <select id="role" name="role">
+            <option value="Undecided">Not sure yet — let's talk</option>
+            <option value="Advisor">Advisor</option>
+            <option value="Co-founder">Co-founder</option>
+            <option value="Advisory board chair">Chair of a legal advisory board</option>
+          </select>
+        </div>
+
+        <!-- honeypot -->
+        <div class="hp" aria-hidden="true">
+          <label>Company (leave blank)</label>
+          <input type="text" name="company_hp" tabindex="-1" autocomplete="off">
+        </div>
+
+        <hr class="divider">
+        <p class="section-label">The questions</p>
+
+        <div class="field">
+          <span class="qnum">Q1 · Scope &amp; safe positioning</span>
+          <label for="q1">Is the line drawn correctly?</label>
+          <p class="qhelp">We offer legal-ops tools and information reviewed by a qualified lawyer — never "legal advice" — to stay clear of HK/SG unauthorised-practice rules. Is this right? What wording, disclaimers or engagement structure would you insist on?</p>
+          <textarea id="q1" name="q1"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q2 · First use cases</span>
+          <label for="q2">Where does this add the most value with the least risk?</label>
+          <p class="qhelp">For HK/SG founders and SMEs, which documents should we lead with — NDAs, employment contracts, leases, founder/shareholder agreements, supplier terms, website T&amp;Cs?</p>
+          <textarea id="q2" name="q2"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q3 · The review standard</span>
+          <label for="q3">What must "lawyer-reviewed" guarantee?</label>
+          <p class="qhelp">What should a lawyer always check before sign-off, and what should the AI never be allowed to assert on its own?</p>
+          <textarea id="q3" name="q3"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q4 · The lawyer network</span>
+          <label for="q4">What makes a good panel lawyer?</label>
+          <p class="qhelp">Which jurisdictions, seniority and specialties? How should they be vetted — and what would make you comfortable putting your name alongside theirs?</p>
+          <textarea id="q4" name="q4"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q5 · Liability, insurance &amp; terms</span>
+          <label for="q5">How do we protect everyone properly?</label>
+          <p class="qhelp">What structure protects the lawyers, the platform and the client — PI insurance, scope-of-engagement letters, limitation of liability, conflicts checks?</p>
+          <textarea id="q5" name="q5"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q6 · Jurisdiction &amp; regulatory traps</span>
+          <label for="q6">Where do we start, and what do we avoid?</label>
+          <p class="qhelp">Which APAC jurisdictions are cleanest to launch in, and which carry unauthorised-practice or advertising-rule landmines we must steer around?</p>
+          <textarea id="q6" name="q6"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q7 · Your role</span>
+          <label for="q7">What fits you?</label>
+          <p class="qhelp">Advisor, co-founder, or chair of a legal advisory board? What level of involvement would make this genuinely worth your time?</p>
+          <textarea id="q7" name="q7"></textarea>
+        </div>
+
+        <div class="field">
+          <span class="qnum">Q8 · What we should never do</span>
+          <label for="q8">Where are the red lines?</label>
+          <p class="qhelp">In your view, what must LegalTOOL.IO never do — the lines that, if crossed, would damage credibility or breach professional rules?</p>
+          <textarea id="q8" name="q8"></textarea>
+        </div>
+
+        <button type="submit" class="submit" id="submitBtn">Send my answers</button>
+        <div class="err" id="err">Something went wrong sending that. Please try again, or email the answers directly to Chris.</div>
+        <p class="footnote">Private &amp; confidential · LegalTOOL.IO</p>
+      </form>
+
+      <div class="ok" id="ok">
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00B4A0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Thank you — that's been sent.</h2>
+        <p>Your answers have gone straight to Chris. The next step is simply a conversation.</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('qform');
+  const btn = document.getElementById('submitBtn');
+  const errBox = document.getElementById('err');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errBox.style.display = 'none';
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || !email) {
+      errBox.textContent = 'Please add your name and email so we can follow up.';
+      errBox.style.display = 'block';
+      return;
+    }
+
+    const payload = { company_hp: form.company_hp.value };
+    ['name','email','role','q1','q2','q3','q4','q5','q6','q7','q8'].forEach(function (k) {
+      const el = form.elements[k];
+      if (el) payload[k] = el.value;
+    });
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/partner-response', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        form.style.display = 'none';
+        document.getElementById('ok').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error(data.error || 'failed');
+      }
+    } catch (err) {
+      errBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Send my answers';
+    }
+  });
+</script>
+</body>
+</html>

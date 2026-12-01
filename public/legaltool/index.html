@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalTOOL.IO — Legal operations tooling for businesses across APAC</title>
+<meta name="description" content="LegalTOOL.IO is a legal-operations platform for businesses across Asia-Pacific. Contract templates, compliance checklists, IP & trademark triage, and entity-setup workflows — built for founders, SMEs and corporate teams. Not a law firm." />
+<meta name="robots" content="noindex" />
+<meta property="og:title" content="LegalTOOL.IO — Legal ops tooling for APAC businesses" />
+<meta property="og:description" content="Practical legal-operations tooling for businesses across Asia-Pacific. Built for teams, not consumers." />
+<meta property="og:type" content="website" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "LegalTOOL.IO",
+      "description": "Legal-operations platform for businesses across Asia-Pacific. Not a law firm.",
+      "url": "https://legaltool.krispyking.com/",
+      "email": "hello@legaltool.io",
+      "areaServed": ["Hong Kong", "Singapore", "Asia-Pacific"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "LegalTOOL.IO",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "AI-assisted document analysis and legal-operations tooling, with qualified-lawyer review, for APAC businesses.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Early access" }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0e1b2c; --navy-2:#13263d; --ink:#1a2230; --slate:#5a6b80;
+    --line:#e4e9f0; --paper:#fbfcfe; --white:#ffffff;
+    --accent:#1f6feb; --accent-deep:#0b4fc0; --gold:#c4a14e;
+    --ok:#1f9d6b;
+    --radius:14px; --maxw:1140px;
+    --shadow:0 1px 2px rgba(14,27,44,.04),0 12px 32px rgba(14,27,44,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.12;color:var(--navy)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,252,254,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:20px;font-weight:600;color:var(--navy)}
+  .brand .dot{color:var(--accent)}
+  .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--navy));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Inter';font-size:15px}
+  .navlinks{display:flex;gap:30px;align-items:center;font-size:14.5px;color:var(--slate)}
+  .navlinks a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:10px 18px;border-radius:9px;font-weight:500;font-size:14.5px;transition:.15s;border:1px solid var(--accent-deep);white-space:nowrap}
+  .btn:hover{background:var(--accent-deep);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--slate);background:#fff}
+  /* mobile menu */
+  .menu-btn{display:none;background:#fff;border:1px solid var(--line);border-radius:9px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;color:var(--navy);padding:0}
+  .menu-btn:active{background:var(--paper)}
+  .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 14px 28px rgba(14,27,44,.10);padding:8px 18px 18px;z-index:49}
+  .mobile-menu.open{display:block;animation:menuIn .16s ease}
+  @keyframes menuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .mobile-menu a{display:block;padding:14px 4px;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a.cta{margin-top:14px;background:var(--accent);color:#fff;text-align:center;border-radius:10px;font-weight:500;padding:15px;border:1px solid var(--accent-deep)}
+  .menu-scrim{display:none;position:fixed;inset:0;top:60px;background:rgba(14,27,44,.28);z-index:48}
+  .menu-scrim.open{display:block}
+  @media(max-width:740px){
+    .navlinks{display:none}
+    nav{height:60px}
+    .brand{font-size:18px}
+    nav > .btn{display:none}
+    .menu-btn{display:flex}
+    .wrap{padding:0 18px}
+    .hero{padding:48px 0 44px}
+    .hero .cta .btn{flex:1;justify-content:center}
+  }
+  @media(min-width:741px){.mobile-menu,.menu-scrim{display:none!important}}
+
+  /* hero */
+  .hero{padding:84px 0 60px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(60% 50% at 80% -10%,rgba(31,111,235,.08),transparent 60%),
+     radial-gradient(50% 50% at 0% 10%,rgba(196,161,78,.06),transparent 60%);pointer-events:none}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);background:#eef4ff;border:1px solid #d8e6ff;padding:6px 13px;border-radius:99px}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);margin:22px 0 0;max-width:15ch}
+  .hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--slate);margin-top:20px;max-width:54ch}
+  .hero .cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .hero .micro{margin-top:18px;font-size:13.5px;color:var(--slate)}
+  .hero .micro b{color:var(--ink);font-weight:600}
+
+  /* trust strip */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+  .strip .wrap{display:flex;gap:40px;flex-wrap:wrap;justify-content:space-between;padding:22px 24px;font-size:14px;color:var(--slate)}
+  .strip .item{display:flex;align-items:center;gap:10px}
+  .strip svg{flex:none}
+
+  /* sections */
+  section.block{padding:74px 0}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none}}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-deep)}
+  .block h2{font-size:clamp(26px,3.6vw,38px);margin-top:12px;max-width:20ch}
+  .block .sub{color:var(--slate);font-size:17px;margin-top:14px;max-width:60ch}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.18s}
+  .card:hover{transform:translateY(-3px);border-color:#cfdcea}
+  .card .ic{width:44px;height:44px;border-radius:11px;background:#eef4ff;color:var(--accent-deep);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card h3{font-size:19px;font-weight:600}
+  .card p{color:var(--slate);font-size:14.5px;margin-top:9px}
+
+  /* audience */
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  @media(max-width:840px){.split{grid-template-columns:1fr;gap:32px}}
+  .checks{list-style:none;margin-top:26px;display:grid;gap:14px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+  .checks .tick{flex:none;width:24px;height:24px;border-radius:7px;background:#e7f6ef;color:var(--ok);display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .panel{background:linear-gradient(160deg,var(--navy),var(--navy-2));border-radius:18px;padding:34px;color:#dce6f2;box-shadow:var(--shadow)}
+  .panel h3{color:#fff;font-size:21px}
+  .panel .row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px}
+  .panel .row:last-child{border-bottom:0}
+  .panel .row span:last-child{color:#fff;font-weight:600}
+  .panel .pill{display:inline-block;margin-top:6px;font-size:12px;color:#bcd0ea;background:rgba(255,255,255,.08);padding:4px 10px;border-radius:99px}
+
+  /* how */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;counter-reset:s}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{position:relative;padding-top:18px;border-top:2px solid var(--line)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:'Fraunces',serif;font-size:15px;color:var(--accent-deep);font-weight:600}
+  .step h3{font-size:18px;margin-top:8px}
+  .step p{color:var(--slate);font-size:14.5px;margin-top:8px}
+
+  /* cta band */
+  .band{background:linear-gradient(135deg,var(--navy),#0a1626);color:#fff;border-radius:20px;padding:54px;text-align:center;position:relative;overflow:hidden}
+  .band::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 120% at 50% 0%,rgba(31,111,235,.25),transparent 60%);pointer-events:none}
+  .band h2{color:#fff;font-size:clamp(26px,4vw,40px)}
+  .band p{color:#b9c7da;margin-top:14px;font-size:17px}
+  .band .cta{display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap;position:relative}
+  .band .btn.ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+  .band .btn.ghost:hover{background:rgba(255,255,255,.08)}
+
+  /* footer */
+  footer{padding:54px 0 40px;border-top:1px solid var(--line);margin-top:8px}
+  .fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .disclaimer{margin-top:34px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;font-size:13px;color:var(--slate);max-width:760px}
+  .disclaimer b{color:var(--ink)}
+  .legal{margin-top:26px;font-size:13px;color:var(--slate);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><span class="mark">L</span>LegalTOOL<span class="dot">.IO</span></a>
+      <div class="navlinks">
+        <a href="#what">Platform</a>
+        <a href="#who">Who it's for</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn" href="/legaltool/start.html">Launch the Advisor</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </nav>
+  </div>
+  <div class="menu-scrim" id="menuScrim"></div>
+  <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile menu">
+    <a href="#what">Platform</a>
+    <a href="#who">Who it's for</a>
+    <a href="#how">How it works</a>
+    <a href="/legaltool/lawyers.html">For lawyers</a>
+    <a href="#contact">Contact</a>
+    <a class="cta" href="/legaltool/start.html">Launch the Advisor</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">● Legal operations · Asia-Pacific</span>
+    <h1>Legal operations tooling, built for businesses.</h1>
+    <p class="lede">LegalTOOL.IO gives founders, SMEs and corporate teams across Asia-Pacific a practical toolkit to run their own legal workflows — contracts, compliance, IP and entity setup — without the friction of a traditional firm.</p>
+    <div class="cta">
+      <a class="btn" href="/legaltool/start.html">Analyse a document →</a>
+      <a class="btn ghost" href="#what">See the platform</a>
+    </div>
+    <p class="micro">Built for <b>teams, not consumers</b> · Hong Kong · Singapore · wider APAC</p>
+    <p class="micro" style="margin-top:12px"><a href="/legaltool/lawyers.html" style="color:var(--accent-deep);font-weight:600;text-decoration:none">⚖️ Are you a qualified lawyer? Join the review network →</a></p>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d6b" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Jurisdiction-aware templates</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d6b" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Built for in-house & ops teams</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d6b" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> APAC-first coverage</div>
+    <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d6b" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Not a law firm — a toolkit</div>
+  </div>
+</div>
+
+<section class="block" id="what">
+  <div class="wrap">
+    <span class="kicker">The platform</span>
+    <h2>Everything a lean team needs to handle the legal basics in-house.</h2>
+    <p class="sub">Modular tools that turn recurring legal work into repeatable workflows — so your team moves faster and only escalates to outside counsel when it genuinely matters.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
+        <h3>Contract templates</h3>
+        <p>Region-ready NDAs, service agreements, employment and vendor contracts you can configure, version and reuse — no blank-page drafting.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Compliance checklists</h3>
+        <p>Guided, jurisdiction-aware checklists for incorporation, data protection, employment and ongoing filing obligations across APAC markets.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h3>IP &amp; trademark triage</h3>
+        <p>Screen brand and product names, understand class coverage, and know when a filing is worth it — before you spend on counsel.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg></div>
+        <h3>Entity setup guidance</h3>
+        <p>Step-by-step paths for forming and maintaining companies in Hong Kong, Singapore and beyond — structure, documents, timelines.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Clause &amp; policy library</h3>
+        <p>A searchable bank of reviewed clauses and policy language to assemble documents quickly and consistently across the business.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M2 12h20" /><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Counsel hand-off</h3>
+        <p>When something needs a lawyer, package the context cleanly and route it to qualified local counsel — no wasted billable hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="who" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Who it's for</span>
+      <h2>For the business — not the individual.</h2>
+      <p class="sub">LegalTOOL.IO is a B2B platform. It serves the people responsible for getting things done inside a company, not consumers seeking personal legal advice.</p>
+      <ul class="checks">
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> <div><b>Founders &amp; early teams</b> standing up contracts and entities without a legal budget</div></li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> <div><b>SMEs &amp; ops leads</b> who need repeatable legal workflows across the business</div></li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> <div><b>In-house &amp; corporate teams</b> reducing routine load before it reaches outside counsel</div></li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span> <div><b>Cross-border operators</b> expanding into new APAC markets and jurisdictions</div></li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Why APAC-first</h3>
+      <span class="pill">Built for the region, not adapted to it</span>
+      <div class="row"><span>Primary markets</span><span>HK · SG</span></div>
+      <div class="row"><span>Coverage roadmap</span><span>Wider APAC</span></div>
+      <div class="row"><span>Audience</span><span>Businesses</span></div>
+      <div class="row"><span>Model</span><span>Self-serve toolkit</span></div>
+      <div class="row"><span>Regulatory stance</span><span>Tools, not advice</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>From recurring legal friction to a workflow you run yourself.</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Pick the workflow</h3>
+        <p>Choose a tool — a contract, a compliance checklist, an IP screen or an entity path — scoped to your market.</p>
+      </div>
+      <div class="step">
+        <h3>Configure &amp; generate</h3>
+        <p>Answer plain-English prompts. The platform assembles a jurisdiction-aware document or checklist tailored to your situation.</p>
+      </div>
+      <div class="step">
+        <h3>Act — or escalate cleanly</h3>
+        <p>Use it directly, or package the context and hand off to qualified local counsel only when the matter truly warrants it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mock{max-width:720px;margin:40px auto 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--white)}
+  .mock-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#f3f6fb;border-bottom:1px solid var(--line)}
+  .mock-dot{width:10px;height:10px;border-radius:50%;background:#d4dde8}
+  .mock-title{margin-left:8px;font-size:12.5px;color:var(--slate);font-weight:500}
+  .mock-body{padding:22px}
+  .mock-file{display:inline-flex;align-items:center;gap:8px;background:#f3f8ff;border:1px solid #d8e6ff;border-radius:8px;padding:8px 13px;font-size:13.5px;color:var(--accent-deep);font-weight:500}
+  .mock-review{display:inline-flex;align-items:center;gap:8px;background:#0e1b2c;color:#dbe6f4;border-radius:8px;padding:7px 12px;font-size:12px;margin:16px 0 12px}
+  .mock-review .p{background:var(--gold);color:#1a1405;font-weight:600;font-size:10.5px;padding:2px 7px;border-radius:99px;letter-spacing:.02em}
+  .mock-h{font-family:'Fraunces',serif;font-size:16px;color:var(--navy);margin:14px 0 4px}
+  .mock-li{font-size:13.5px;color:var(--slate);padding:5px 0 5px 18px;position:relative}
+  .mock-li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+  .faq details{border:1px solid var(--line);border-radius:12px;background:var(--white);margin-top:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;color:var(--navy);font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--accent);font-weight:400;font-size:22px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details[open] summary{border-bottom:1px solid var(--line)}
+  .faq .a{padding:16px 22px 20px;color:var(--slate);font-size:15px}
+</style>
+
+<section class="block" id="preview" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="text-align:center">
+    <span class="kicker">See it in action</span>
+    <h2 style="margin-left:auto;margin-right:auto">A first-pass analysis in seconds — then a lawyer confirms it.</h2>
+    <div class="mock" style="text-align:left">
+      <div class="mock-bar"><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-title">LegalTOOL.IO · Document Advisor</span></div>
+      <div class="mock-body">
+        <span class="mock-file"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Acme_Mutual_NDA.pdf</span>
+        <div class="mock-review"><span class="p">PENDING LAWYER REVIEW</span> AI first pass — a qualified lawyer confirms before you rely on it</div>
+        <div class="mock-h">Summary</div>
+        <div class="mock-li">Short mutual NDA, Hong Kong entity. "Mutual" in name but several clauses are one-sided.</div>
+        <div class="mock-h">Issues flagged</div>
+        <div class="mock-li">Unlimited liability falls on the Receiving Party only</div>
+        <div class="mock-li">"Confidential Information" is left undefined</div>
+        <div class="mock-li">No standard confidentiality carve-outs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <span class="kicker">FAQ</span>
+    <h2>Questions, answered.</h2>
+    <details><summary>Is this legal advice?</summary><div class="a">No. LegalTOOL.IO is a legal-operations platform, not a law firm. The AI produces a preliminary first-pass analysis — information, not advice. It becomes advice you can rely on only after a qualified lawyer reviews it.</div></details>
+    <details><summary>How does the lawyer review work?</summary><div class="a">When you want a matter confirmed, it's routed to a qualified lawyer in our APAC network for review. They check or correct the AI's first pass before you act on it — that's the hybrid model.</div></details>
+    <details><summary>What happens to documents I upload?</summary><div class="a">They're processed in memory to generate your analysis and are <strong>not stored</strong> on our servers afterward. See our <a href="/legaltool/privacy.html">Privacy Policy</a> for detail.</div></details>
+    <details><summary>Which jurisdictions do you cover?</summary><div class="a">We're APAC-first, focused on Hong Kong and Singapore today, expanding across the wider region. The Advisor flags where local law matters and a lawyer should confirm.</div></details>
+    <details><summary>Who is it for?</summary><div class="a">Businesses — founders, SMEs, and in-house and corporate teams — not consumers seeking personal legal advice.</div></details>
+    <details><summary>I'm a lawyer — can I join?</summary><div class="a">Yes. <a href="/legaltool/lawyers.html">Join the review network</a> — register your jurisdictions and specialties, verify your channel, and receive matters routed to you for review.</div></details>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="band">
+      <h2>Stop paying firm rates for routine legal work.</h2>
+      <p>Get early access to the Advisor and run your contracts, compliance and IP triage in-house — with a qualified lawyer in the loop only when it matters. Opening now across APAC.</p>
+      <div class="cta">
+        <a class="btn" href="/legaltool/start.html">Try the Advisor free →</a>
+        <a class="btn ghost" href="mailto:hello@legaltool.io?subject=LegalTOOL.IO%20early%20access">Request early access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <a class="brand" href="#"><span class="mark">L</span>LegalTOOL<span class="dot">.IO</span></a>
+      <div class="navlinks" style="display:flex">
+        <a href="#what">Platform</a>
+        <a href="#who">Who it's for</a>
+        <a href="#how">How it works</a>
+        <a href="/legaltool/lawyers.html">For lawyers</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <b>LegalTOOL.IO is a legal-operations technology platform, not a law firm.</b> It does not
+      provide legal advice, legal representation, or create a solicitor–client / attorney–client
+      relationship. The tools, templates and information provided are for general business and
+      informational purposes only and are not a substitute for advice from a qualified lawyer
+      admitted in your jurisdiction. For advice on a specific matter, consult licensed legal counsel.
+    </div>
+
+    <div class="legal">
+      <span>© 2026 LegalTOOL.IO — Asia-Pacific legal operations tooling.</span>
+      <span>Hong Kong · Singapore · APAC &nbsp;·&nbsp; <a href="/legaltool/privacy.html" style="color:var(--accent-deep)">Privacy</a> · <a href="/legaltool/terms.html" style="color:var(--accent-deep)">Terms</a> · <a href="mailto:hello@legaltool.io" style="color:var(--accent-deep)">Contact</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn=document.getElementById('menuBtn'), menu=document.getElementById('mobileMenu'),
+        scrim=document.getElementById('menuScrim'), icon=document.getElementById('menuIcon');
+    var HAM='<path d="M3 6h18M3 12h18M3 18h18"/>', X='<path d="M18 6L6 18M6 6l12 12"/>';
+    function set(open){
+      menu.classList.toggle('open',open); scrim.classList.toggle('open',open);
+      btn.setAttribute('aria-expanded',open); btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+      icon.innerHTML=open?X:HAM; document.body.style.overflow=open?'hidden':'';
+    }
+    btn.addEventListener('click',function(){ set(!menu.classList.contains('open')); });
+    scrim.addEventListener('click',function(){ set(false); });
+    menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
+    window.addEventListener('resize',function(){ if(window.innerWidth>740) set(false); });
+
+    // Scroll fade-ins (progressive enhancement — content stays visible without JS)
+    if('IntersectionObserver' in window){
+      var blocks=document.querySelectorAll('section.block');
+      blocks.forEach(function(b){ b.classList.add('reveal'); });
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+      blocks.forEach(function(b){ io.observe(b); });
+    }
+  })();
+</script>
+
+<!-- openclaw:channel-widget:start -->
+<script data-agent="legaltoolclaw" data-brand="LegalTOOL.IO" data-message="Hi LegalTOOL.IO — I'd like help with a document." data-whatsapp="" data-telegram="" data-messenger="" data-instagram="">
+/*! openclaw channel-widget v2 — fleet "message us" launcher.
+ *  Dependency-free. Configure via data-* attributes on the <script> tag:
+ *    data-brand      label in the tooltip / menu header
+ *    data-message    prefilled first message (WhatsApp + Telegram deep links)
+ *    data-whatsapp   E.164 digits, no "+"            -> https://wa.me/<n>?text=
+ *    data-telegram   bot username without "@"         -> https://t.me/<bot>?start=
+ *    data-messenger  Page username or numeric id      -> https://m.me/<page>
+ *    data-instagram  @handle without "@"              -> https://ig.me/m/<handle>
+ *    data-position   "right" (default) | "left"
+ *  An EMPTY attribute means that platform is not onboarded yet: it is simply
+ *  not shown. With none set the widget renders nothing. One platform = direct
+ *  link; several = a menu. Rendered from config/channel-profiles.json by
+ *  scripts/channel-widget-rollout.js — edit the registry, not the pages.
+ */
+(function () {
+  'use strict';
+  var s = document.currentScript;
+  if (!s) return;
+  var d = s.dataset || {};
+  var brand = (d.brand || 'us').replace(/[<>&"]/g, '');
+  var msg = d.message || '';
+  var pos = d.position === 'left' ? 'left' : 'right';
+  var enc = encodeURIComponent;
+  var links = [];
+  var wa = String(d.whatsapp || '').replace(/\D/g, '');
+  if (wa) links.push({ k: 'whatsapp', label: 'WhatsApp', color: '#25D366', href: 'https://wa.me/' + wa + (msg ? '?text=' + enc(msg) : '') });
+  var tg = String(d.telegram || '').replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, '');
+  if (tg) links.push({ k: 'telegram', label: 'Telegram', color: '#229ED9', href: 'https://t.me/' + tg + (msg ? '?start=' + enc(msg.slice(0, 60).replace(/[^A-Za-z0-9_-]/g, '_')) : '') });
+  var fb = String(d.messenger || '').replace(/[^A-Za-z0-9_.-]/g, '');
+  if (fb) links.push({ k: 'messenger', label: 'Messenger', color: '#0084FF', href: 'https://m.me/' + fb });
+  var ig = String(d.instagram || '').replace(/^@/, '').replace(/[^A-Za-z0-9_.]/g, '');
+  if (ig) links.push({ k: 'instagram', label: 'Instagram', color: '#E1306C', href: 'https://ig.me/m/' + ig });
+  if (!links.length) return;
+
+  var ICON = {
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 21l3.7-1.6c1.3.5 2.8.8 4.3.8 5.5 0 10-3.9 10-8.5S17.5 3 12 3z"/></svg>',
+    whatsapp: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C9.4 3 4 8.36 4 14.95c0 2.35.68 4.6 1.98 6.56L4 29l7.7-1.98a12.1 12.1 0 0 0 4.32.8c6.62 0 12.02-5.36 12.02-11.95S22.64 3 16.02 3zm0 21.8c-1.36 0-2.7-.35-3.88-1.02l-.28-.16-4.56 1.17 1.22-4.4-.18-.29a9.7 9.7 0 0 1-1.52-5.15c0-5.4 4.42-9.8 9.86-9.8 5.43 0 9.85 4.4 9.85 9.8s-4.42 9.85-9.85 9.85zm5.4-7.33c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.29-.77.96-.94 1.15-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.91-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37s-1.04 1.01-1.04 2.47 1.07 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.7 19.8c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13.6 1.9 12.1c-1-.3-1-1 .2-1.5L20.5 3.5c.9-.3 1.6.2 1.4 1.1z"/></svg>',
+    messenger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.3c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.6 0 10-4.1 10-9.3S17.6 2 12 2zm1 12.5-2.5-2.7L5.5 14.5l5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm4.5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm4.8-3.3a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg>'
+  };
+  var single = links.length === 1;
+  var mainColor = single ? links[0].color : '#111827';
+  var css = '.occw{position:fixed;bottom:22px;' + pos + ':22px;z-index:2147483000;font:500 14px/1.3 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    '.occw-btn{width:58px;height:58px;border-radius:50%;border:0;cursor:pointer;background:' + mainColor + ';box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s}' +
+    '.occw-btn:hover{transform:scale(1.06)}.occw-btn svg{width:30px;height:30px;fill:#fff}' +
+    '.occw-menu{position:absolute;bottom:70px;' + pos + ':0;background:#fff;color:#111827;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px;min-width:220px;display:none}' +
+    '.occw.open .occw-menu{display:block}.occw-h{font-size:12px;color:#6b7280;padding:4px 8px 8px}' +
+    '.occw-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#111827;text-decoration:none}.occw-item:hover{background:#f3f4f6}' +
+    '.occw-item i{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}.occw-item i svg{width:17px;height:17px;fill:#fff}' +
+    '.occw-tip{position:absolute;bottom:68px;' + pos + ':0;background:#111;color:#fff;font-size:13px;padding:8px 11px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}' +
+    '.occw-single:hover .occw-tip,.occw-single:focus-within .occw-tip{opacity:1}' +
+    '@media (max-width:640px){.occw{bottom:16px;' + pos + ':16px}.occw-btn{width:52px;height:52px}.occw-btn svg{width:26px;height:26px}}@media print{.occw{display:none}}';
+  var style = document.createElement('style'); style.setAttribute('data-occw', '1'); style.textContent = css;
+
+  var wrap = document.createElement('div');
+  wrap.className = 'occw' + (single ? ' occw-single' : '');
+  if (single) {
+    var a = document.createElement('a');
+    a.className = 'occw-btn'; a.href = links[0].href; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Message ' + brand + ' on ' + links[0].label);
+    a.innerHTML = ICON[links[0].k];
+    var tip = document.createElement('span'); tip.className = 'occw-tip'; tip.textContent = 'Message ' + brand + ' on ' + links[0].label;
+    wrap.appendChild(a); wrap.appendChild(tip);
+  } else {
+    var btn = document.createElement('button');
+    btn.className = 'occw-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Message ' + brand); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = ICON.chat;
+    var menu = document.createElement('div'); menu.className = 'occw-menu'; menu.setAttribute('role', 'menu');
+    var h = document.createElement('div'); h.className = 'occw-h'; h.textContent = 'Message ' + brand + ' on'; menu.appendChild(h);
+    links.forEach(function (l) {
+      var it = document.createElement('a'); it.className = 'occw-item'; it.href = l.href; it.target = '_blank'; it.rel = 'noopener'; it.setAttribute('role', 'menuitem');
+      it.innerHTML = '<i style="background:' + l.color + '">' + ICON[l.k] + '</i><span>' + l.label + '</span>';
+      menu.appendChild(it);
+    });
+    btn.addEventListener('click', function () { var open = !wrap.classList.contains('open'); wrap.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); } });
+    wrap.appendChild(menu); wrap.appendChild(btn);
+  }
+  function mount() { if (document.querySelector('.occw')) return; document.head.appendChild(style); document.body.appendChild(wrap); }
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+</script>
+<!-- openclaw:channel-widget:end -->
+</body>
+</html>
