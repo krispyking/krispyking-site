@@ -148,6 +148,22 @@ const SUBDOMAINS: Project[] = [
     badge: 'PropTech / AI Agent',
     status: 'Live',
   },
+  {
+    icon: '💼',
+    title: 'SalesFolks',
+    desc: 'Professional sales practitioner community and thought leadership. Direct access to 20+ years of APAC enterprise sales expertise across Twilio, Verizon, and independent ventures.',
+    url: 'https://salesfolks.com/profile/krispyking',
+    badge: 'B2B / Sales',
+    status: 'Live',
+  },
+  {
+    icon: '🏄',
+    title: 'SUP China',
+    desc: 'Stand-up paddleboard experiences and community across coastal China. Equipment, coaching, and event organisation for enthusiasts of all levels.',
+    url: 'https://supchin.krispyking.com',
+    badge: 'Sports / Lifestyle',
+    status: 'Beta',
+  },
 ]
 
 function ProjectCard({ p, i, inView }: { p: Project; i: number; inView: boolean }) {
