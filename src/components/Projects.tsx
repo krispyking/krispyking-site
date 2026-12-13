@@ -20,6 +20,14 @@ type Project = {
 
 const OWNED: Project[] = [
   {
+    icon: '🏰',
+    title: 'The Cyber Castle',
+    desc: 'Interactive 3D fortress that explains security, risk, governance, compliance and insurance as five lenses on one model — with a live attack console, a Zero Trust switch and an insider view.',
+    url: 'https://www.chrisransford.com/cyber-castle/',
+    badge: 'Security / 3D',
+    status: 'Live',
+  },
+  {
     icon: '🚀',
     title: 'Nowtrax',
     desc: 'Real-time logistics and tracking intelligence platform. Live data, smart routing, and operational visibility — built for speed.',
@@ -65,6 +73,14 @@ const OWNED: Project[] = [
     desc: "Privacy awareness platform. Know what data you're giving away and who has it.",
     url: 'https://www.myprivacytool.io',
     badge: 'Privacy / Consumer',
+    status: 'Beta',
+  },
+  {
+    icon: '🎷',
+    title: 'Elobabe',
+    desc: "Elodie Lee — jazz vocalist in Hong Kong. A quartet and intimate sets in four languages, with a promoter's page, a press kit and a booking route built to replace WhatsApp and Drive links.",
+    url: 'https://elobabe.com',
+    badge: 'Jazz / Artist Brand',
     status: 'Beta',
   },
 ]
