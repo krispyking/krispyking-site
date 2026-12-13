@@ -71,6 +71,14 @@ const OWNED: Project[] = [
 
 const SUBDOMAINS: Project[] = [
   {
+    icon: '🛸',
+    title: 'Future Tech',
+    desc: 'Star Trek and the wider sci-fi canon made hundreds of specific predictions about future technology. This screens 1,002 of them — real-world benefit, AI leverage, and the narrow slices one person plus an agent fleet could actually ship.',
+    url: 'https://www.krispyking.com/futuretech',
+    badge: 'Sci-Fi / Venture Screening',
+    status: 'Live',
+  },
+  {
     icon: '🎬',
     title: 'The Word of a Gentleman',
     desc: 'A family finishes a film their grandfather could not. Drawn from a 1978 Livingstone biography and a 2001 screenplay — made with AI, told in his own words. Private preview on request.',
