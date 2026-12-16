@@ -86,10 +86,10 @@ const OWNED: Project[] = [
   {
     icon: '🧭',
     title: 'Contrapreneurs',
-    desc: 'A free guide to discovering your Massive Transformative Purpose (MTP) — and turning it into work that serves people and planet. Five-question framework, essays and threads. Pre-launch site built and ready to deploy.',
-    url: 'https://github.com/krispyking/contrapreneurs-site',
+    desc: 'A free guide to discovering your Massive Transformative Purpose (MTP) — and turning it into work that serves people and planet. Five-question framework, essays and threads. Site live; first essays publish at launch.',
+    url: 'https://contrapreneurs-site.pages.dev',
     badge: 'Purpose / Media',
-    status: 'Concept',
+    status: 'Beta',
   },
 ]
 
