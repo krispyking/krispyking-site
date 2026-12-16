@@ -185,7 +185,8 @@ const SUBDOMAINS: Project[] = [
   {
     icon: '🧊',
     title: '14 The Cube',
-    desc: 'Hong Kong property asset with a dedicated AI brand custodian. The agent maintains brand guidelines, manages all external-facing content, and keeps documentation current — no brief required.',
+    desc: 'Canal-side Shoreditch flat run as a media-wrapped property asset. A dedicated AI brand custodian keeps the brand guidelines, external content and documentation current — no brief required.',
+    url: 'https://www.krispyking.com/14thecube',
     badge: 'PropTech / AI Agent',
     status: 'Live',
   },

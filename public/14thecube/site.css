@@ -1,0 +1,83 @@
+/* 14 The Cube / Shoreditch local guide — standalone styles (does not touch the main KrispyKing.com site) */
+:root {
+  --ink: #1f2328;
+  --muted: #5f6b73;
+  --sea: #1f3d6b;
+  --sand: #f5f2ec;
+  --line: #e3ddd2;
+  --card: #ffffff;
+  --accent: #b2502c;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--sand);
+  line-height: 1.6;
+  font-size: 17px;
+}
+a { color: var(--sea); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+header.site {
+  background: var(--sea);
+  color: #fff;
+  padding: 18px 0;
+}
+header.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between; }
+header.site a.brand { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+header.site nav a { color: #fff; text-decoration: none; margin-left: 14px; font-size: 0.95rem; opacity: 0.92; }
+header.site nav a:hover, header.site nav a[aria-current="page"] { text-decoration: underline; opacity: 1; }
+
+main { padding: 28px 0 40px; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 1.35rem; margin: 32px 0 10px; color: var(--sea); }
+h3 { font-size: 1.1rem; margin: 22px 0 6px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 1.12rem; color: var(--muted); }
+ul { padding-left: 20px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+.note {
+  background: #fff;
+  border-left: 4px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 18px 0;
+}
+.card-grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 18px; }
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.card strong { color: var(--sea); display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.card span { color: var(--muted); font-size: 0.95rem; }
+.facts { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.facts dt { font-weight: 700; color: var(--sea); }
+.facts dd { margin: 0 0 10px; }
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.social a {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.sources { font-size: 0.9rem; color: var(--muted); }
+footer.site { border-top: 1px solid var(--line); padding: 22px 0 36px; font-size: 0.9rem; color: var(--muted); }
+footer.site p { margin-bottom: 8px; }
+
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+  h1 { font-size: 2.4rem; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+}

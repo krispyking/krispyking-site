@@ -31,6 +31,9 @@
 # 12E Block 5 / Ma Wan local guide (12E-12841): static pages, served before the SPA fallback
 /12eblock5   /12eblock5/   301
 
+# 14 The Cube / Shoreditch local guide: static pages, served before the SPA fallback
+/14thecube   /14thecube/   301
+
 /cyber-castle  /cyber-castle/             301
 /cyber-castle/ /cyber-castle/index.html   200
 
