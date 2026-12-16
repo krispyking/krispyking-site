@@ -28,4 +28,7 @@
 /familytree   /Familytree/            301
 /familytree/  /Familytree/            301
 
+# 12E Block 5 / Ma Wan local guide (12E-12841): static pages, served before the SPA fallback
+/12eblock5   /12eblock5/   301
+
 /* /index.html 200
