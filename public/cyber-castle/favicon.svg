@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="The Cyber Castle">
+  <rect width="32" height="32" rx="7" fill="#04070d"/>
+  <path d="M16 1.6l2.7 2.9L16 7.4l-2.7-2.9z" fill="#fbbf24"/>
+  <g fill="#38bdf8">
+    <rect x="5.5" y="9.4" width="4.6" height="6.8"/>
+    <rect x="11.6" y="9.4" width="4.6" height="6.8"/>
+    <rect x="17.7" y="9.4" width="4.6" height="6.8"/>
+    <rect x="23.8" y="9.4" width="2.9" height="6.8"/>
+    <rect x="5.5" y="15" width="21.2" height="12" rx="1.2"/>
+  </g>
+  <rect x="13.2" y="20.4" width="5.6" height="6.6" rx="1" fill="#04070d"/>
+  <rect x="9" y="19" width="2" height="3.6" rx="0.6" fill="#04070d" opacity=".55"/>
+  <rect x="21" y="19" width="2" height="3.6" rx="0.6" fill="#04070d" opacity=".55"/>
+</svg>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Cyber Castle — One Fortress, Five Lenses | Chris Ransford</title>
+<meta name="description" content="An interactive 3D model of cyber security, risk, compliance, governance and insurance — one fortress, five lenses, built for boards and security teams." />
+<meta name="author" content="Chris Ransford" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#04070d" />
+<link rel="canonical" href="https://www.chrisransford.com/cyber-castle/" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="qr/apple-touch-icon.png" />
+
+<meta property="og:title" content="The Cyber Castle — One Fortress, Five Lenses" />
+<meta property="og:description" content="Security, risk, governance, compliance and insurance as five views of one fortress. An interactive 3D explainer." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chris Ransford" />
+<meta property="og:url" content="https://www.chrisransford.com/cyber-castle/" />
+<meta property="og:image" content="https://www.chrisransford.com/cyber-castle/qr/og-cyber-castle.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="A dark 3D castle on a moat, cut away to show five concentric defensive rings and the jewel in the keep." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Cyber Castle — One Fortress, Five Lenses" />
+<meta name="twitter:description" content="Security, risk, governance, compliance and insurance as five views of one fortress." />
+<meta name="twitter:image" content="https://www.chrisransford.com/cyber-castle/qr/og-cyber-castle.jpg" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://www.chrisransford.com/cyber-castle/",
+  "url": "https://www.chrisransford.com/cyber-castle/",
+  "name": "The Cyber Castle — One Fortress, Five Lenses",
+  "description": "An interactive 3D model of cyber security, risk, compliance, governance and insurance.",
+  "inLanguage": "en-AU",
+  "author": { "@type": "Person", "name": "Chris Ransford", "url": "https://www.chrisransford.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "Chris Ransford", "url": "https://www.chrisransford.com/" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20261129y" />
+</head>
+<body>
+
+<a class="skip" href="#brief">Skip to the brief</a>
+
+<canvas id="scene" role="img" aria-label="Interactive 3D model of a castle representing layered cyber defence">A 3D castle with five concentric defensive rings around a keep. The same argument, written out, is in the brief panel.</canvas>
+
+<div class="vignette"></div>
+<div class="grain"></div>
+<div class="hotspots" id="hotspots" aria-hidden="true"></div>
+<div class="deal-labels" id="dealLabels"></div>
+
+<div class="ui">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark">CR</div>
+      <div class="brand-text">
+        <h1>The Cyber Castle</h1>
+        <p>One fortress, five lenses <span class="attr">· <a href="https://www.chrisransford.com/" class="back">Chris Ransford</a></span></p>
+      </div>
+    </div>
+
+    <div class="labelmode" id="labelmode" role="group" aria-label="Ring labels">
+      <span>Rings</span>
+      <button type="button" data-mode="control" class="on" aria-pressed="true" title="Show the technology each ring is">Controls</button>
+      <button type="button" data-mode="risk" aria-pressed="false" title="Show the risk each ring carries">Risks</button>
+    </div>
+
+    <button type="button" class="lens-btn" id="lensBtn" aria-expanded="false" aria-controls="lensMenu">Lenses <span aria-hidden="true">▾</span></button>
+  </header>
+
+  <div class="lens-menu" id="lensMenu" role="group" aria-label="Enterprise security lenses">
+    <div class="lm-head">Enterprise security <span>five lenses, one home</span></div>
+    <div class="lm-grid" id="lmGrid"></div>
+  </div>
+
+  <nav class="nist-bar" id="nistBar" aria-label="NIST CSF functions">
+    <span class="nb-title">NIST CSF</span>
+    <button type="button" data-nist="identify" aria-pressed="false">Identify</button><span class="nb-arrow" aria-hidden="true">→</span>
+    <button type="button" data-nist="protect" aria-pressed="false">Protect</button><span class="nb-arrow" aria-hidden="true">→</span>
+    <button type="button" data-nist="detect" aria-pressed="false">Detect</button><span class="nb-arrow" aria-hidden="true">→</span>
+    <button type="button" data-nist="respond" aria-pressed="false">Respond</button><span class="nb-arrow" aria-hidden="true">→</span>
+    <button type="button" data-nist="recover" aria-pressed="false">Recover</button><span class="nb-loop" aria-hidden="true">↻</span>
+  </nav>
+
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+  <main id="main">
+
+    <aside class="brief" id="brief" aria-live="polite" tabindex="-1">
+      <button type="button" class="brief-close" id="briefClose" aria-label="Close brief">×</button>
+      <div class="kicker" id="briefKicker">Orientation</div>
+      <h2 id="briefTitle">The fortress</h2>
+      <p class="thesis" id="briefThesis"></p>
+      <div id="briefBody"></div>
+    </aside>
+
+    <button type="button" class="btn-icon" id="briefToggle" aria-label="Toggle brief" aria-controls="brief" aria-expanded="false">BRIEF</button>
+
+    <div class="bottom">
+      <section class="console" id="console" aria-label="Attack simulation">
+        <div class="console-head">
+          <span class="tag">Attack console</span>
+          <span class="live" id="status" role="status" aria-live="polite">Systems nominal</span>
+        </div>
+        <div class="console-body" id="threats"></div>
+        <div class="next-step" id="nextStep" role="status" aria-live="polite"></div>
+        <div class="console-body" style="margin-top:9px;">
+          <label class="zt" for="zt">
+            <input type="checkbox" id="zt" />
+            <span class="sw"></span>
+            <span class="zt-label">Zero Trust</span>
+          </label>
+          <button type="button" class="launch" id="launch">Launch attack</button>
+        </div>
+      </section>
+
+      <section class="log" aria-label="Event log" role="region">
+        <div class="log-head"><span>Event log</span><span class="count" id="logCount">0 events</span></div>
+        <div class="log-lines" id="logLines" role="log" aria-live="off"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <div class="hints">
+    <span><b>Drag</b> orbit</span>
+    <span><b>Scroll</b> zoom</span>
+    <span><b>1–9</b> chapters</span>
+    <span><b>A</b> attack</span>
+    <span><b>F</b> full screen</span>
+    <span><b>H</b> hide UI</span>
+    <span class="build">v29.11</span>
+  </div>
+
+</div>
+
+<div class="phish" id="phish" aria-hidden="true">
+  <div class="phish-head"><span>Inbox</span><span>09:41 · 1 unread</span></div>
+  <div class="phish-meta">
+    <div class="phish-avatar">SL</div>
+    <div class="phish-id">
+      <div class="phish-from"><b>Sarah Lim</b> <span>&lt;sarah.lim@people-ops.example&gt;</span></div>
+      <div class="phish-subj">Q3 review — notes before tomorrow</div>
+      <div class="phish-to">to chris@chrisransford.com <em>· external sender</em></div>
+    </div>
+  </div>
+  <div class="phish-body">
+    <p>Hi Chris,</p>
+    <p>I've pulled your review notes together before tomorrow's session — same doc as last year, just updated. You're the only one who hasn't commented.</p>
+    <p><span class="phish-link" id="phishLink">Open the document</span></p>
+    <p>Thanks,<br>Sarah</p>
+  </div>
+  <div class="phish-url" id="phishUrl"><span>people-ops.example/q3-review?u=chris</span><em>domain mismatch — not chrisransford.com</em></div>
+  <svg class="phish-cursor" id="phishCursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 2l14 10-6.2 1.2L15 20l-3 1-3.2-6.6L4 19z"/></svg>
+</div>
+
+<div class="breach" id="breach" role="status" aria-live="polite">
+  <div class="stamp">BREACH</div>
+  <div class="sub" id="breachSub">crown jewels reached — data exfiltrated</div>
+</div>
+
+<div class="fallback" id="fallback" hidden>
+  <p class="k">The Cyber Castle</p>
+  <h1>This browser could not start the 3D view</h1>
+  <p>Everything the model shows is written out in the brief: security is a sequence of layers, and risk, governance, compliance and insurance are four further views of the same fortress.</p>
+  <p>Try a current version of Chrome, Safari, Firefox or Edge, with hardware acceleration turned on.</p>
+</div>
+
+<noscript>
+  <div class="fallback">
+    <p class="k">The Cyber Castle</p>
+    <h1>The Cyber Castle</h1>
+    <p>This is an interactive 3D model and needs JavaScript. The argument it makes, in one line:
+    security is a sequence of layers, and risk, governance, compliance and insurance are four further views of the same fortress.</p>
+  </div>
+</noscript>
+
+<!-- three.js r128 (vendored, no network required) -->
+<script defer src="vendor/three.min.js"></script>
+<script defer src="vendor/CopyShader.js"></script>
+<script defer src="vendor/LuminosityHighPassShader.js"></script>
+<script defer src="vendor/EffectComposer.js"></script>
+<script defer src="vendor/RenderPass.js"></script>
+<script defer src="vendor/ShaderPass.js"></script>
+<script defer src="vendor/UnrealBloomPass.js"></script>
+<script defer src="vendor/OrbitControls.js"></script>
+<script defer src="app.js?v=20261129y"></script>
+</body>
+</html>
