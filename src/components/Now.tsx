@@ -39,7 +39,7 @@ export default function Now() {
               Right Now
             </h2>
             <span className="text-xs text-text-secondary border border-border rounded-full px-3 py-1">
-              June 2026
+              October 2026
             </span>
           </div>
           <p className="text-text-secondary text-lg">
