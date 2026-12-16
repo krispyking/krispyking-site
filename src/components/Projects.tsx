@@ -23,7 +23,7 @@ const OWNED: Project[] = [
     icon: '🏰',
     title: 'The Cyber Castle',
     desc: 'Interactive 3D fortress that explains security, risk, governance, compliance and insurance as five lenses on one model — with a live attack console, a Zero Trust switch and an insider view.',
-    url: 'https://www.chrisransford.com/cyber-castle/',
+    url: 'https://www.krispyking.com/cyber-castle/',
     badge: 'Security / 3D',
     status: 'Live',
   },
