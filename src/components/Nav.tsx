@@ -10,12 +10,13 @@ const NAV_LINKS = [
   { label: 'Now',      href: '/#now' },
   { label: 'Projects', href: '/#projects' },
   { label: 'Family Tree', href: '/Familytree/' },
+  { label: 'Family Tree 3D', href: 'https://tree.krispyking.com/' },
   { label: 'Connect',  href: '/#connect' },
 ]
 
-// In-page anchors and the static /Familytree/ page are plain links (full page load);
+// In-page anchors, the static /Familytree/ page and external https links are plain links (full page load);
 // everything else is a client-side route.
-const isPlainLink = (href: string) => href.startsWith('/#') || href === '/Familytree/'
+const isPlainLink = (href: string) => href.startsWith('/#') || href === '/Familytree/' || href.startsWith('https://')
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
