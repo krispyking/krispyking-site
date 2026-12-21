@@ -44,13 +44,13 @@
 
     <h2>4. Where data is stored</h2>
     <p>The Google access and refresh tokens are stored on the server that runs SalesTOOL, in a file readable only by the service account (file mode 600). The Gmail tools return message content to SalesTOOL for the current request and do not write message content to a file or database.</p>
-    <p>How long message content is kept after a request: [TO BE CONFIRMED BEFORE PUBLISHING].</p>
+    <p>Message content is not kept beyond the request it was retrieved for: the Gmail tools return it to SalesTOOL for that request only and do not write it to a file or database.</p>
 
     <h2>5. Who receives the data</h2>
     <p>Message content returned by a Gmail tool is sent to Anthropic, the AI model provider whose API runs the SalesTOOL agent, so that the agent can respond to the owner's request. We do not sell data and do not share it with any other third party.</p>
 
     <h2>6. Google API Services User Data Policy</h2>
-    <p>[TO BE CONFIRMED BEFORE PUBLISHING: Limited Use statement.]</p>
+    <p>SalesTOOL's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. Message content is sent to Anthropic only to answer the owner's request and is not used to develop or train AI models for anyone else.</p>
 
     <h2>7. Revoke access</h2>
     <p>You can remove SalesTOOL's access at any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</p>
