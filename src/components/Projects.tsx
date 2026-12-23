@@ -103,14 +103,6 @@ const SUBDOMAINS: Project[] = [
     status: 'Live',
   },
   {
-    icon: '🎬',
-    title: 'The Word of a Gentleman',
-    desc: 'A family finishes a film their grandfather could not. Drawn from a 1978 Livingstone biography and a 2001 screenplay — made with AI, told in his own words. Private preview on request.',
-    url: 'https://www.krispyking.com/gentleman',
-    badge: 'AI Film / Legacy',
-    status: 'Beta',
-  },
-  {
     icon: '🎮',
     title: 'theARgame',
     desc: 'Location-based augmented reality gaming. Decode your city. Connect 4 in the real world.',
