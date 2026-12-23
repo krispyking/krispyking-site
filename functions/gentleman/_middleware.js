@@ -14,6 +14,12 @@
 
 const DEFAULT_USER = 'woag';
 
+// Fallback credential when the WOAG_PASS secret is not set (23 Dec 2026).
+// Only the SHA-256 is stored here, never the passphrase. Set WOAG_PASS on the
+// Pages project to override it without a code change.
+const FALLBACK_USER = 'woag';
+const FALLBACK_SHA256 = 'feb740bd413611d6b7edc150e7b7918abd095b0151bf7b416b919e03394d8e4d';
+
 function deny() {
   return new Response('Authentication required.\n', {
     status: 401,
@@ -33,12 +39,13 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
+async function sha256hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export async function onRequest(context) {
   const { request, next, env } = context;
-  const expectedPass = env.WOAG_PASS;
-  if (!expectedPass) {
-    return new Response('This page is not available.\n', { status: 503, headers: { 'Cache-Control': 'no-store' } });
-  }
   const expectedUser = env.WOAG_USER || DEFAULT_USER;
 
   const auth = request.headers.get('Authorization') || '';
@@ -50,7 +57,10 @@ export async function onRequest(context) {
       if (i >= 0) {
         const user = decoded.slice(0, i);
         const pass = decoded.slice(i + 1);
-        if (safeEqual(user, expectedUser) && safeEqual(pass, expectedPass)) {
+        let ok = false;
+        if (env.WOAG_PASS) ok = safeEqual(user, expectedUser) && safeEqual(pass, env.WOAG_PASS);
+        else ok = safeEqual(user, FALLBACK_USER) && safeEqual(await sha256hex(pass), FALLBACK_SHA256);
+        if (ok) {
           const res = await next();
           const out = new Response(res.body, res);
           out.headers.set('X-Robots-Tag', 'noindex, nofollow');
