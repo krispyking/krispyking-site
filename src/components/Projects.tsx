@@ -95,6 +95,14 @@ const OWNED: Project[] = [
 
 const SUBDOMAINS: Project[] = [
   {
+    icon: '📜',
+    title: 'The Ransford Line',
+    desc: 'Learning about my grandfather, Dr Neil Oliver Ransford — his life, his books, and the family line behind me. It begins with The Dark Interior (1978).',
+    url: 'https://www.krispyking.com/Familytree/',
+    badge: 'Family / Lineage',
+    status: 'Live',
+  },
+  {
     icon: '🛸',
     title: 'Future Tech',
     desc: 'Star Trek and the wider sci-fi canon made hundreds of specific predictions about future technology. This screens 1,002 of them — real-world benefit, AI leverage, and the narrow slices one person plus an agent fleet could actually ship.',
