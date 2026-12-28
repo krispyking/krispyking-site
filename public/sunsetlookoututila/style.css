@@ -6,3 +6,19 @@ button{font:inherit;font-size:var(--text-sm);padding:var(--space-2) var(--space-
 .gradient{padding-top:var(--space-12)}.gradient h2{font-size:var(--text-xl);margin-block:var(--space-4)}.gradient>p,.gradient>img,.gradient>h3{margin-block:var(--space-6)}.gradient>img{border:1px solid var(--color-border)}.table-scroll{overflow:auto;margin-block:var(--space-6)}table{border-collapse:collapse;width:100%;font-size:var(--text-sm);min-width:800px;font-variant-numeric:tabular-nums}th,td{padding:var(--space-3);border-bottom:1px solid var(--color-border);text-align:left}thead{background:var(--color-surface)}details{margin-block:var(--space-6);border:1px solid var(--color-border);padding:var(--space-4)}summary{cursor:pointer;font-weight:600;min-height:44px}summary:focus-visible{outline:2px solid var(--color-wheels)}
 .station-study{margin-bottom:var(--space-12)}.station-study figure{overflow:auto}.station-study img{min-width:1000px}.station-study figcaption{position:sticky;left:0;max-width:100%}.station-study .table-scroll{max-width:100%}
 @media(max-width:760px){header{padding:var(--space-4);flex-wrap:wrap}.stamp{font-size:var(--text-xs)}main{padding:var(--space-6) var(--space-4)}.intro,.board,.next{grid-template-columns:1fr;gap:var(--space-6)}.intro{padding-bottom:var(--space-6)}.board figure{overflow:auto}.board img{min-width:650px}.profile{overflow:auto}.profile img{min-width:640px}aside{padding-top:var(--space-4)}.scroll-hint{display:block}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Responsive drawings — phone and tablet widths. The drawings are 1350–2200
+   user units wide; below the width where the 1000px drawing used to fit, scale
+   them to the column instead of clipping them inside a horizontal scroller.
+   Each drawing still links to its full-size SVG (and its caption links to it). */
+@media(max-width:1100px){
+  .station-study img,.profile img{min-width:0}
+  .station-study figcaption{position:static}
+  .scroll-hint{display:block}
+}
+
+/* Small screens: let the data tables reflow instead of clipping their last columns. */
+@media(max-width:1024px){
+  table{min-width:0}
+  th,td{padding:var(--space-2);overflow-wrap:anywhere}
+}
+@media(max-width:600px){table{font-size:var(--text-xs)}}
