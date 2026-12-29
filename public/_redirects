@@ -40,4 +40,8 @@
 # Elodie Lee site — approval preview at /elodieleemusic
 /elodieleemusic   /elodieleemusic/   301
 
+# Living Art Concept — temporary home at /livingartconcept
+/livingartconcept   /livingartconcept/   301
+/livingartconcept/  /livingartconcept/index.html   200
+
 /* /index.html 200
