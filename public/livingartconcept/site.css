@@ -23,17 +23,17 @@
 }
 
 :root {
-  --ink: #15120f;
+  --ink: #151320;
   --ink-soft: #1c1814;
-  --ivory: #f4f1ea;
+  --ivory: #f8f1ea;
   --ivory-deep: #e9e3d7;
   --oxblood: #7c3a2e;
   --gold: #b08a4f;
-  --gold-line: #d4af37;
+  --gold-line: #b08a4f;
   --muted: #665e54;
-  --line: rgba(21, 18, 15, 0.16);
-  --line-on-dark: rgba(244, 241, 234, 0.17);
-  --light-muted: rgba(244, 241, 234, 0.68);
+  --line: rgba(21, 19, 32, 0.16);
+  --line-on-dark: rgba(248, 241, 234, 0.17);
+  --light-muted: rgba(248, 241, 234, 0.68);
   --serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
   --sans: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
   --pad: clamp(1.25rem, 4.2vw, 4.75rem);
@@ -136,7 +136,7 @@ button:focus-visible {
 
 .masthead.is-scrolled {
   border-bottom-color: var(--line);
-  box-shadow: 0 0.65rem 1.8rem rgba(21, 18, 15, 0.055);
+  box-shadow: 0 0.65rem 1.8rem rgba(21, 19, 32, 0.055);
 }
 
 .masthead__inner {
@@ -437,14 +437,14 @@ button:focus-visible {
 .frame {
   position: relative;
   padding: clamp(0.38rem, 0.66vw, 0.62rem);
-  border: 1px solid rgba(212, 175, 55, 0.82);
+  border: 1px solid rgba(176, 138, 79, 0.82);
   background: #0f0d0b;
-  box-shadow: 0 2.7rem 4.6rem -1.6rem rgba(21, 18, 15, 0.38), 0 1rem 1.8rem -1rem rgba(21, 18, 15, 0.28);
+  box-shadow: 0 2.7rem 4.6rem -1.6rem rgba(21, 19, 32, 0.38), 0 1rem 1.8rem -1rem rgba(21, 19, 32, 0.28);
 }
 
 .frame__inner {
   padding: clamp(0.2rem, 0.34vw, 0.32rem);
-  border: 1px solid rgba(212, 175, 55, 0.82);
+  border: 1px solid rgba(176, 138, 79, 0.82);
 }
 
 .frame__inner img {
@@ -716,7 +716,7 @@ button:focus-visible {
 .work__plate {
   overflow: hidden;
   padding: 0.23rem;
-  border: 1px solid rgba(212, 175, 55, 0.44);
+  border: 1px solid rgba(176, 138, 79, 0.44);
   background: #0c0b09;
 }
 
@@ -750,14 +750,14 @@ button:focus-visible {
 
 .work__meta {
   margin: 0;
-  color: rgba(244, 241, 234, 0.73);
+  color: rgba(248, 241, 234, 0.73);
   font-size: 0.78rem;
   line-height: 1.55;
 }
 
 .work__place {
   margin: 0.55rem 0 0;
-  color: rgba(244, 241, 234, 0.55);
+  color: rgba(248, 241, 234, 0.55);
   font-size: 0.63rem;
   letter-spacing: 0.15em;
   line-height: 1.5;
@@ -769,7 +769,7 @@ button:focus-visible {
   margin: clamp(3rem, 5vw, 4.5rem) 0 0;
   padding-top: 1.2rem;
   border-top: 1px solid var(--line-on-dark);
-  color: rgba(244, 241, 234, 0.55);
+  color: rgba(248, 241, 234, 0.55);
   font-size: 0.7rem;
   line-height: 1.65;
   letter-spacing: 0.04em;
@@ -823,7 +823,7 @@ button:focus-visible {
 
 .invitation__email {
   margin: 1.25rem 0 0;
-  color: rgba(244, 241, 234, 0.53);
+  color: rgba(248, 241, 234, 0.53);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
@@ -865,7 +865,7 @@ button:focus-visible {
 
 .footer__brand p {
   margin: 0.55rem 0 0;
-  color: rgba(244, 241, 234, 0.55);
+  color: rgba(248, 241, 234, 0.55);
   font-family: var(--serif);
   font-size: 1rem;
   font-style: italic;
@@ -894,7 +894,7 @@ button:focus-visible {
   grid-column: 1 / -1;
   max-width: 55rem;
   margin: 0.4rem 0 0;
-  color: rgba(244, 241, 234, 0.53);
+  color: rgba(248, 241, 234, 0.53);
   font-size: 0.66rem;
   line-height: 1.7;
   letter-spacing: 0.03em;
