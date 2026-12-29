@@ -124,8 +124,28 @@
   margin: 1.8rem 0 0;
 }
 
+.lp-change,
 .lp-room {
   padding-block: clamp(5.5rem, 10vw, 9.5rem);
+}
+
+.lp-change__head {
+  margin-bottom: 0;
+}
+
+.lp-change__head .display--section {
+  max-width: 16ch;
+}
+
+.lp-change__copy {
+  max-width: 31rem;
+}
+
+.lp-privacy {
+  margin: 1rem 0 0;
+  color: rgba(248, 241, 234, 0.68);
+  font-size: 0.76rem;
+  line-height: 1.6;
 }
 
 .lp-room__head {
