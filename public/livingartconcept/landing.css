@@ -1,0 +1,399 @@
+
+/* Living Art landing-page layer — 29 Dec 2026. Loaded after site.css. */
+
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.lp-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  min-height: calc(100svh - 5.25rem);
+  padding-block: clamp(3rem, 6vh, 5.25rem) clamp(3.5rem, 7.5vh, 6.25rem);
+}
+
+.lp-hero__copy {
+  position: relative;
+  z-index: 2;
+}
+
+.lp-hero h1 {
+  max-width: 15ch;
+  margin: 0 0 1.6rem -0.045em;
+  font-family: var(--serif);
+  font-size: clamp(3.25rem, 5.75vw, 6.25rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.lp-hero h1 em {
+  display: inline-block;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.lp-hero__lead {
+  max-width: 34rem;
+  margin: 0 0 1.9rem;
+  color: #494239;
+  font-size: clamp(1.06rem, 1.35vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+.lp-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+.lp-text-link {
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.lp-text-link:hover {
+  color: var(--oxblood);
+  border-bottom-color: var(--oxblood);
+}
+
+.lp-hero__note {
+  max-width: 26rem;
+  margin: 1.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.lp-scene {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0;
+}
+
+.lp-scene__plate {
+  padding: clamp(0.34rem, 0.6vw, 0.56rem);
+  border: 1px solid rgba(176, 138, 79, 0.8);
+  background: var(--ink);
+  box-shadow: 0 2.7rem 4.6rem -1.6rem rgba(21, 19, 32, 0.35), 0 1rem 1.8rem -1rem rgba(21, 19, 32, 0.25);
+}
+
+.lp-scene__plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2400 / 1015;
+  object-fit: cover;
+  background: var(--ink-soft);
+}
+
+.lp-scene__caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.lp-practice-cta {
+  margin: 1.8rem 0 0;
+}
+
+.lp-room {
+  padding-block: clamp(5.5rem, 10vw, 9.5rem);
+}
+
+.lp-room__head {
+  margin-bottom: 0;
+}
+
+.lp-room__copy {
+  max-width: 31rem;
+}
+
+.lp-faq {
+  padding-block: clamp(5.5rem, 10vw, 9.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.lp-faq__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 7rem);
+}
+
+.lp-faq__grid .display--section {
+  max-width: 9.5ch;
+}
+
+.lp-faq__list {
+  border-top: 1px solid var(--line);
+}
+
+.lp-faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.lp-faq__item summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.lp-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq__item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--oxblood);
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.lp-faq__item[open] summary::after {
+  content: "−";
+}
+
+.lp-faq__item summary:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 5px;
+}
+
+.lp-faq__item p {
+  max-width: 47rem;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.76;
+}
+
+/* Three rooms — home-page entrance links. */
+
+.lp-places {
+  padding-block: clamp(5.5rem, 10vw, 9.5rem);
+}
+
+.lp-places__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(17rem, 0.7fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
+}
+
+.lp-places__head .display--section {
+  max-width: 15ch;
+}
+
+.lp-places__intro {
+  max-width: 29rem;
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.78;
+}
+
+.lp-places__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.lp-place {
+  border-left: 1px solid var(--line);
+}
+
+.lp-place:first-child {
+  border-left: 0;
+}
+
+.lp-place a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 21rem;
+  padding: 2rem clamp(1.25rem, 2.5vw, 2.75rem) 0;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.lp-place:first-child a {
+  padding-left: 0;
+}
+
+.lp-place:last-child a {
+  padding-right: 0;
+}
+
+.lp-place a:hover {
+  color: var(--oxblood);
+}
+
+.lp-place__num {
+  color: var(--oxblood);
+  font-family: var(--serif);
+  font-size: 2.1rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.lp-place__kicker {
+  margin: 1.8rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.lp-place__title {
+  margin: 0 0 1.2rem;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 2.25vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lp-place__link {
+  margin-top: auto;
+  padding-bottom: 2rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1050px) {
+  .lp-hero__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    min-height: 0;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .lp-hero__copy {
+    max-width: 46rem;
+  }
+
+  .lp-hero h1 {
+    font-size: clamp(3.5rem, 8.8vw, 5.75rem);
+  }
+
+  .lp-scene {
+    justify-self: start;
+    max-width: 44rem;
+  }
+
+  .lp-faq__grid,
+  .lp-places__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .lp-faq__grid .display--section,
+  .lp-places__head .display--section {
+    max-width: 16ch;
+  }
+}
+
+@media (max-width: 800px) {
+  .lp-hero__inner {
+    min-height: calc(100svh - 4.5rem);
+    padding-top: 2.35rem;
+    padding-bottom: 4rem;
+  }
+
+  .lp-hero__actions {
+    align-items: flex-start;
+  }
+
+  .lp-places__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-place,
+  .lp-place:first-child {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lp-place:last-child {
+    border-bottom: 0;
+  }
+
+  .lp-place a,
+  .lp-place:first-child a,
+  .lp-place:last-child a {
+    min-height: 0;
+    padding: 2rem 0;
+  }
+
+  .lp-place__link {
+    margin-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-hero h1 {
+    margin-bottom: 1.45rem;
+    font-size: clamp(2.95rem, 14.3vw, 4.5rem);
+  }
+
+  .lp-hero__lead {
+    font-size: 1.04rem;
+  }
+
+  .lp-scene {
+    max-width: 100%;
+  }
+
+  .lp-faq__item summary {
+    font-size: 1.24rem;
+  }
+}
