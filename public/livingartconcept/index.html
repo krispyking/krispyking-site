@@ -21,6 +21,17 @@
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./landing.css">
   <link rel="stylesheet" href="./newsletter.css">
+  <link rel="stylesheet" href="./invitation.css">
+  <!-- Living Art analytics — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EK0F5373MK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    if (location.hostname === 'www.krispyking.com' || location.hostname === 'krispyking.com') {
+      gtag('config', 'G-EK0F5373MK', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    }
+  </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -40,7 +51,7 @@
         <a href="#works">The first study</a>
       </nav>
 
-      <a class="button button--small" href="mailto:livingartconcept@gmail.com?subject=Living%20Art%20%E2%80%94%20Invitation%20request">Request an invitation</a>
+      <a class="button button--small" href="#invitation">Request an invitation</a>
     </div>
   </header>
 
@@ -52,7 +63,7 @@
           <h1 id="hero-title">One image.<br><em>Every week.</em></h1>
           <p class="hero__lead">A considered artwork, chosen for you, arrives on the screen you already own every Sunday at 04:00 local. A quieter ritual for the rooms that hold your life.</p>
           <div class="hero__actions">
-            <a class="button" href="mailto:livingartconcept@gmail.com?subject=Living%20Art%20%E2%80%94%20Invitation%20request">Request an invitation <span class="button__arrow" aria-hidden="true">↗</span></a>
+            <a class="button" href="#invitation">Request an invitation <span class="button__arrow" aria-hidden="true">↗</span></a>
             <p class="hero__note">The first release is being built for iPad, tablet and web.</p>
           </div>
         </div>
@@ -271,8 +282,38 @@
         <p class="eyebrow eyebrow--light"><span class="eyebrow__mark" aria-hidden="true"></span>By invitation</p>
         <h2 id="invitation-title" class="display invitation__title">A quieter screen <em>is waiting.</em></h2>
         <p class="invitation__copy">Living Art is preparing its first release. If you would like to be considered, write to us with the room — or the place — you have in mind.</p>
-        <a class="button button--light" href="mailto:livingartconcept@gmail.com?subject=Living%20Art%20%E2%80%94%20Invitation%20request">Request an invitation <span class="button__arrow" aria-hidden="true">↗</span></a>
-        <p class="invitation__email">Or write to <a href="mailto:livingartconcept@gmail.com">livingartconcept@gmail.com</a></p>
+        <form class="invite-form" id="invitation-form" aria-labelledby="invitation-form-title" aria-describedby="invitation-privacy" novalidate>
+          <h3 class="visually-hidden" id="invitation-form-title">Request an invitation</h3>
+          <div class="invite-form__fields">
+            <div class="invite-field">
+              <label for="invite-name">Name</label>
+              <input id="invite-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="invite-field">
+              <label for="invite-email">Email</label>
+              <input id="invite-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="invite-field">
+              <label for="invite-city">City</label>
+              <input id="invite-city" name="city" type="text" autocomplete="address-level2" maxlength="100" required>
+            </div>
+            <div class="invite-field">
+              <label for="invite-how-heard">How did you hear about us? <span class="invite-field__optional">(optional)</span></label>
+              <input id="invite-how-heard" name="how_heard" type="text" maxlength="250">
+            </div>
+          </div>
+          <div class="invite-form__actions">
+            <button class="button button--light" type="submit">Request an invitation <span class="button__arrow" aria-hidden="true">↗</span></button>
+            <p class="invite-form__privacy" id="invitation-privacy">We use your details only to respond to this request.</p>
+          </div>
+          <p class="invite-form__status" id="invitation-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="invite-form__fallback">Prefer to write directly? <a href="mailto:livingartconcept@gmail.com">livingartconcept@gmail.com</a></p>
+          <div class="invite-form__trap" aria-hidden="true">
+            <label for="invite-website">Leave this field empty</label>
+            <input id="invite-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+        </form>
+
 
         <div class="newsletter" id="newsletter">
           <div class="newsletter__intro">
@@ -316,7 +357,9 @@
     </div>
   </footer>
 
+  <script src="./analytics.js" defer></script>
   <script src="./site.js" defer></script>
+  <script src="./invitation.js" defer></script>
   <script src="./newsletter.js" defer></script>
 </body>
 </html>

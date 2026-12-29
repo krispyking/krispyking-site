@@ -1,0 +1,147 @@
+
+/* Living Art invitation request form — 30 Dec 2026. */
+
+.invite-form {
+  width: 100%;
+  max-width: 52rem;
+  margin: clamp(1.8rem, 4vw, 2.6rem) auto 0;
+  scroll-margin-top: 7.5rem;
+  text-align: left;
+}
+
+.invite-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.invite-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.invite-field label {
+  color: var(--light-muted);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.invite-field__optional {
+  color: var(--light-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.invite-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.82rem 1rem;
+  border: 1px solid rgba(248, 241, 234, 0.32);
+  border-radius: 0;
+  background: rgba(248, 241, 234, 0.045);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  appearance: none;
+}
+
+.invite-field input:hover {
+  border-color: rgba(248, 241, 234, 0.55);
+}
+
+.invite-field input:focus-visible {
+  outline: 2px solid var(--gold-line);
+  outline-offset: 3px;
+  border-color: var(--gold-line);
+}
+
+.invite-field input:user-invalid {
+  border-color: #f0b6a6;
+}
+
+.invite-form__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.invite-form__privacy {
+  max-width: 23rem;
+  margin: 0;
+  color: rgba(248, 241, 234, 0.68);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.invite-form__status {
+  margin: 1.2rem 0 0;
+  color: #f0b6a6;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.invite-form__status:empty {
+  display: none;
+}
+
+.invite-form__status.is-success {
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.invite-form__fallback {
+  margin: 1.15rem 0 0;
+  color: rgba(248, 241, 234, 0.58);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.invite-form__fallback a {
+  color: var(--light-muted);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+.invite-form__fallback a:hover {
+  color: var(--gold-line);
+}
+
+.invite-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.invite-form[data-state="success"] .invite-form__fields,
+.invite-form[data-state="success"] .invite-form__actions,
+.invite-form[data-state="success"] .invite-form__fallback,
+.invite-form[data-state="success"] .invite-form__trap {
+  display: none;
+}
+
+.invite-form[data-state="success"] .invite-form__status {
+  margin-top: 0;
+}
+
+@media (max-width: 560px) {
+  .invite-form__fields {
+    grid-template-columns: 1fr;
+  }
+}
