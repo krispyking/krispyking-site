@@ -1,0 +1,198 @@
+/* Living Art Letter signup — loaded after site.css and landing.css. */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.newsletter {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  width: 100%;
+  max-width: 64rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--line-on-dark);
+  text-align: left;
+}
+
+.newsletter__kicker {
+  margin: 0 0 0.8rem;
+  color: var(--gold-line);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.newsletter__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.newsletter__title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.newsletter__copy {
+  max-width: 25rem;
+  margin: 0;
+  color: var(--light-muted);
+  font-size: 0.98rem;
+  line-height: 1.72;
+}
+
+.newsletter__form {
+  width: 100%;
+  padding-top: 0.2rem;
+}
+
+.newsletter__row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(248, 241, 234, 0.4);
+  background: rgba(248, 241, 234, 0.035);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.newsletter__row:focus-within {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 0 1px var(--gold-line);
+}
+
+.newsletter__form.is-invalid .newsletter__row {
+  border-color: #e7a28f;
+  box-shadow: 0 0 0 1px #e7a28f;
+}
+
+.newsletter__row input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0.83rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  outline: none;
+  appearance: none;
+}
+
+.newsletter__row input::placeholder {
+  color: rgba(248, 241, 234, 0.6);
+  opacity: 1;
+}
+
+.newsletter__submit {
+  padding: 0.84rem 1.1rem;
+  border: 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.newsletter__submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.newsletter__consent {
+  max-width: 37rem;
+  margin: 0.9rem 0 0;
+  color: rgba(248, 241, 234, 0.57);
+  font-size: 0.71rem;
+  line-height: 1.65;
+  letter-spacing: 0.015em;
+}
+
+.newsletter__status {
+  min-height: 1.45em;
+  margin: 0.85rem 0 0;
+  color: var(--light-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.newsletter__status.is-error {
+  color: #f0b6a6;
+}
+
+.newsletter__status.is-success {
+  color: var(--gold-line);
+  font-family: var(--serif);
+  font-size: 1.22rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.newsletter__form[data-state="success"] .newsletter__row,
+.newsletter__form[data-state="success"] .newsletter__consent {
+  display: none;
+}
+
+.newsletter__form[data-state="success"] .newsletter__status {
+  margin-top: 0;
+}
+
+.newsletter__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 800px) {
+  .newsletter {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .newsletter__title {
+    max-width: 15ch;
+  }
+
+  .newsletter__copy {
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .newsletter {
+    margin-top: 2.8rem;
+    padding-top: 2.2rem;
+  }
+
+  .newsletter__row {
+    flex-direction: column;
+  }
+
+  .newsletter__row input {
+    padding: 0.95rem 1rem;
+  }
+
+  .newsletter__submit {
+    width: 100%;
+  }
+}

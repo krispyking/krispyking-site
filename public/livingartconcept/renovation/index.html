@@ -20,6 +20,7 @@
   <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../landing.css">
+  <link rel="stylesheet" href="../newsletter.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="lp-page">
@@ -188,6 +189,27 @@
         <p class="invitation__copy">Request an invitation. Tell us where the room is in its story — even if the dust has not settled.</p>
         <a class="button button--light" href="mailto:livingartconcept@gmail.com?subject=Living%20Art%20%E2%80%94%20Renovation%20invitation%20request">Request an invitation <span class="button__arrow" aria-hidden="true">↗</span></a>
         <p class="invitation__email">Or write to <a href="mailto:livingartconcept@gmail.com">livingartconcept@gmail.com</a></p>
+
+        <div class="newsletter" id="newsletter">
+          <div class="newsletter__intro">
+            <p class="newsletter__kicker">The Living Art Letter</p>
+            <h3 class="newsletter__title">A note, <em>now and then.</em></h3>
+            <p class="newsletter__copy">Occasional notes on art, looking and the first release. No noise.</p>
+          </div>
+          <form class="newsletter__form" id="newsletter-form" novalidate>
+            <div class="newsletter__row">
+              <label class="visually-hidden" for="newsletter-email">Email address</label>
+              <input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Your email address" aria-describedby="newsletter-consent newsletter-status" required>
+              <button class="button button--light newsletter__submit" type="submit">Join the newsletter <span class="button__arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div class="newsletter__trap" aria-hidden="true">
+              <label for="newsletter-website">Leave this field empty</label>
+              <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <p class="newsletter__consent" id="newsletter-consent">By joining, you agree to receive occasional emails from Living Art. You can ask us to remove your email at any time.</p>
+            <p class="newsletter__status" id="newsletter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
@@ -202,6 +224,7 @@
         <a href="../#idea">The idea</a>
         <a href="../#works">The first study</a>
         <a href="../#rooms">Three rooms</a>
+        <a href="#newsletter">Newsletter</a>
         <a href="/">KrispyKing</a>
         <a href="#top">Top ↑</a>
       </div>
@@ -210,5 +233,6 @@
   </footer>
 
   <script src="../site.js" defer></script>
+  <script src="../newsletter.js" defer></script>
 </body>
 </html>
