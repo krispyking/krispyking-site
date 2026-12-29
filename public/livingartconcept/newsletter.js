@@ -78,6 +78,7 @@
       if (response.ok) {
         form.dataset.state = "success";
         setStatus("Thank you. You’re on the list.", "success");
+        if (typeof window.livingArtTrack === "function") window.livingArtTrack("newsletter_signup", { form_id: "newsletter-form" });
         return;
       }
 
