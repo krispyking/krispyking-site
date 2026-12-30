@@ -1,0 +1,90 @@
+/* Living Art — privacy notice. Loaded after site.css. */
+.privacy {
+  padding: clamp(3rem, 6.5vw, 6rem) 0 clamp(4rem, 8vw, 7rem);
+}
+.privacy__inner {
+  max-width: 49rem;
+}
+.privacy h1 {
+  margin: 0 0 1.15rem;
+  font-family: var(--serif);
+  font-size: clamp(3.25rem, 7vw, 5.75rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+.privacy__lede {
+  max-width: 38rem;
+  margin: 0;
+  color: #494239;
+  font-size: clamp(1.06rem, 1.6vw, 1.25rem);
+  line-height: 1.68;
+}
+.privacy__date {
+  margin: 1.2rem 0 2.9rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.privacy h2 {
+  margin: 2.8rem 0 0.85rem;
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.privacy p,
+.privacy li {
+  font-size: 1rem;
+  line-height: 1.72;
+}
+.privacy p {
+  margin: 0 0 1.1rem;
+}
+.privacy ul {
+  margin: 0 0 1.2rem;
+  padding-left: 1.25rem;
+}
+.privacy li {
+  margin-bottom: 0.55rem;
+  padding-left: 0.15rem;
+}
+.privacy a {
+  text-decoration-color: rgba(124, 58, 46, 0.5);
+  text-underline-offset: 0.18em;
+}
+.privacy a:hover {
+  color: var(--oxblood);
+}
+.privacy code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.privacy hr {
+  margin: 2.5rem 0 1.5rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.privacy__contact {
+  margin-bottom: 1.4rem;
+}
+.privacy__back {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.privacy__back a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.2rem;
+}
+.privacy__back a:hover {
+  border-bottom-color: var(--oxblood);
+}
+@media (max-width: 640px) {
+  .privacy h1 { font-size: clamp(3.1rem, 17vw, 4.5rem); }
+}
