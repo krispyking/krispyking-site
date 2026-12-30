@@ -39,7 +39,7 @@
       camera: [12.9, 14.2, 17.9], target: [0, 1.2, 0], lens: "none"
     },
     {
-      id: "security", num: "02", label: "Security", kicker: "Lens 01 — Security",
+      id: "security", num: "02", label: "Security", kicker: "Lens 02 — Security",
       title: "Security",
       thesis: "Security is a chain, not a wall: FW → IDS → IPS → SecOps. Each link is useless without the next.",
       points: [
