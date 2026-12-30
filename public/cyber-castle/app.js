@@ -4294,6 +4294,8 @@
     document.querySelectorAll(".rail-item").forEach((el, k) => el.classList.toggle("active", k === i));
     renderBrief(c);
     brief.scrollTop = 0;
+    const srAnnounce = document.getElementById("srAnnounce");
+    if (srAnnounce) srAnnounce.textContent = "Chapter " + (i + 1) + " of " + CHAPTERS.length + ": " + c.title;
 
     // lens overlays
     Object.entries(lensGroups).forEach(([k, g]) => { g.visible = k === c.lens; });
