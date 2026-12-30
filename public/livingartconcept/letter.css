@@ -1,0 +1,27 @@
+/* Living Art Letter — standalone signup page. Loaded after newsletter.css. */
+.letter-page .newsletter {
+  max-width: 64rem;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.letter-page .newsletter__kicker {
+  margin-bottom: 1.25rem;
+}
+.letter-page .newsletter__title {
+  max-width: 14ch;
+  margin-bottom: 1.1rem;
+  font-size: clamp(2.8rem, 6vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+.letter-page .newsletter__copy {
+  max-width: 34rem;
+  font-size: clamp(1.04rem, 1.25vw, 1.18rem);
+}
+.letter-page .newsletter__form {
+  max-width: 36rem;
+}
+.letter-page__back {
+  margin-top: 3.5rem;
+}
