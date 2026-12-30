@@ -78,10 +78,10 @@ const OWNED: Project[] = [
   {
     icon: '🎷',
     title: 'Elobabe',
-    desc: "Elodie Lee — jazz vocalist in Hong Kong. A quartet and intimate sets in four languages, with a promoter's page, a press kit and a booking route built to replace WhatsApp and Drive links.",
-    url: 'https://elobabe.com',
+    desc: "Elodie Lee — jazz vocalist in Hong Kong. A quartet and intimate sets in four languages, with a promoter's page, a press kit, live film and a booking route.",
+    url: 'https://elodieleemusic.com',
     badge: 'Jazz / Artist Brand',
-    status: 'Beta',
+    status: 'Live',
   },
   {
     icon: '🧭',
